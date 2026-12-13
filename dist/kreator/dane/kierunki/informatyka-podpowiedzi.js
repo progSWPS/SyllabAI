@@ -1,0 +1,62 @@
+/* Podpowiedzi poziomów AI dla efektów kierunku Informatyka. EDYTOWANE RĘCZNIE (skrypt ich nie nadpisuje).
+   lvl: proponowane światło (r – czerwone, y – żółte, g – zielone); why: krótkie uzasadnienie PL/EN.
+   To interpretacja zespołu, nie zapis polityki. Zmiany odnotuj w docs/decyzje.md. */
+window.SYLLABAI=window.SYLLABAI||{};
+(function(S){
+S.podpowiedzi=S.podpowiedzi||{};
+S.podpowiedzi.informatyka={
+"efekty":{
+"INF1_W01":{"lvl": "r", "why": {"pl": "Wiedza podstawowa weryfikowana na egzaminie lub sprawdzianie. AI może pomagać w nauce, ale sprawdzian odbywa się bez niej.", "en": "Core knowledge checked in an exam or test. AI may help students learn, but the assessment itself is done without it."}},
+"INF1_W02":{"lvl": "r", "why": {"pl": "Rozumienie matematyki trzeba wykazać samodzielnie. Modele językowe łatwo rozwiązują typowe zadania, więc weryfikacja w sali.", "en": "Mathematical understanding must be shown independently. Language models solve typical exercises easily, so assess in class."}},
+"INF1_W03":{"lvl": "r", "why": {"pl": "Analiza algorytmów to kompetencja rdzeniowa. Weryfikacja bez AI, np. sprawdzian lub analiza na tablicy.", "en": "Algorithm analysis is a core competence. Assess without AI, e.g. a test or whiteboard analysis."}},
+"INF1_W04":{"lvl": "r", "why": {"pl": "Na sprawdzianie bez AI. W projektach, gdzie wiedza jest stosowana, rozważ żółty z obroną decyzji.", "en": "Without AI in tests. In projects where the knowledge is applied, consider yellow with a defence of decisions."}},
+"INF1_W05":{"lvl": "r", "why": {"pl": "Wiedza sprawdzana na sprawdzianie lub egzaminie. Praktyczne zastosowanie opisuje efekt INF1_U09.", "en": "Knowledge checked in a test or exam. Practical application is covered by INF1_U09."}},
+"INF1_W06":{"lvl": "r", "why": {"pl": "Wiedza podstawowa, weryfikowana bez AI.", "en": "Core knowledge, assessed without AI."}},
+"INF1_W07":{"lvl": "r", "why": {"pl": "Wiedza podstawowa, weryfikowana bez AI. Zastosowanie praktyczne opisuje efekt INF1_U14.", "en": "Core knowledge, assessed without AI. Practical application is covered by INF1_U14."}},
+"INF1_W08":{"lvl": "y", "why": {"pl": "Przegląd trendów dobrze znosi wsparcie AI we wstępnym researchu, pod warunkiem weryfikacji źródeł i własnej syntezy.", "en": "A review of trends works well with AI-assisted preliminary research, provided sources are verified and the synthesis is the student's own."}},
+"INF1_W09":{"lvl": "r", "why": {"pl": "Znajomość protokołów i technologii sprawdzana bez AI. W zadaniach praktycznych rozważ żółty.", "en": "Knowledge of protocols and technologies assessed without AI. Consider yellow for practical tasks."}},
+"INF1_W10":{"lvl": "g", "why": {"pl": "Ograniczenia AI najlepiej poznaje się przez pracę z narzędziami. Teorię metod nadal warto sprawdzić bez AI.", "en": "The limitations of AI are best learned by working with the tools. The theory of the methods is still worth checking without AI."}},
+"INF1_W11":{"lvl": "y", "why": {"pl": "Eseje i dyskusje mogą korzystać z AI do eksploracji tematu. Teza i argumentacja muszą być własne.", "en": "Essays and discussions may use AI to explore the topic. The thesis and argument must be the student's own."}},
+"INF1_W12":{"lvl": "y", "why": {"pl": "Projektowanie aplikacji to dziś praca z asystentami kodu. Decyzje projektowe pozostają po stronie studenta (pkt 2.1 polityki).", "en": "Application design today involves coding assistants. Design decisions stay with the student (policy 2.1)."}},
+"INF1_W13":{"lvl": "y", "why": {"pl": "Dobre pole do analizy przypadków z udziałem AI, np. ochrona prawnoautorska wytworów AI (pkt 2.2 polityki).", "en": "A good place for case studies involving AI, e.g. copyright protection of AI output (policy 2.2)."}},
+"INF1_W14":{"lvl": "y", "why": {"pl": "AI może wspierać planowanie (harmonogram, podział zadań). Student uzasadnia przyjęty plan.", "en": "AI can support planning (schedule, task breakdown). The student justifies the adopted plan."}},
+"INF1_W15":{"lvl": "y", "why": {"pl": "Analizy rynkowe i biznesowe mogą korzystać z AI jako asystenta. Wnioski weryfikowane w dyskusji.", "en": "Market and business analyses may use AI as an assistant. Conclusions are checked in discussion."}},
+"INF1_W16":{"lvl": "r", "why": {"pl": "Wiedza teoretyczna sprawdzana bez AI.", "en": "Theoretical knowledge assessed without AI."}},
+"INF1_W17":{"lvl": "r", "why": {"pl": "Wiedza teoretyczna sprawdzana bez AI.", "en": "Theoretical knowledge assessed without AI."}},
+"INF1_W18":{"lvl": "r", "why": {"pl": "Wiedza teoretyczna sprawdzana bez AI, np. w eseju pisanym w sali lub na egzaminie ustnym (przykłady z pkt 3.1 polityki).", "en": "Theoretical knowledge assessed without AI, e.g. an in-class essay or an oral exam (examples from policy 3.1)."}},
+"INF1_U01":{"lvl": "r", "why": {"pl": "Formalne rozumowanie to kompetencja, którą AI najłatwiej zastępuje. Weryfikacja w sali.", "en": "Formal reasoning is the competence AI most easily replaces. Assess in class."}},
+"INF1_U02":{"lvl": "r", "why": {"pl": "Dobór metody musi być samodzielny. Weryfikacja w sali lub ustnie.", "en": "Choosing the method must be independent. Assess in class or orally."}},
+"INF1_U03":{"lvl": "y", "why": {"pl": "Narzędzia obliczeniowe są tu celem. AI może być jednym z nich, jeśli student kontroluje poprawność wyników.", "en": "Computational tools are the point here. AI may be one of them, if the student checks that results are correct."}},
+"INF1_U04":{"lvl": "y", "why": {"pl": "Specyfikację warto pisać samodzielnie (etap czerwony), a dokumentację i realizację można wspierać AI. Dobry kandydat do podziału na etapy.", "en": "The specification is best written independently (a red stage); documentation and implementation may be AI-supported. A good candidate for stages."}},
+"INF1_U05":{"lvl": "y", "why": {"pl": "Konfiguracja środowiska to typowa „redukcja barier technicznych” (pkt 3.1 polityki). Student musi uzasadnić wybory.", "en": "Setting up an environment is a typical “reduction of technical barriers” (policy 3.1). The student must justify the choices."}},
+"INF1_U06":{"lvl": "y", "why": {"pl": "AI może pomóc zebrać warianty, ale uzasadnienie wyboru jest przedmiotem oceny. Zaplanuj obronę ustną.", "en": "AI can help gather options, but the justification is what is assessed. Plan an oral defence."}},
+"INF1_U07":{"lvl": "r", "why": {"pl": "Rdzeń kierunku. Projekt i analiza algorytmu bez AI. Implementację na wyższych latach można przenieść do etapu żółtego.", "en": "The core of the programme. Algorithm design and analysis without AI. In later years the implementation may move to a yellow stage."}},
+"INF1_U08":{"lvl": "r", "why": {"pl": "Na kursach wprowadzających (sem. 1–4) czerwony, bo student musi umieć pisać kod sam. Na późniejszych kursach żółty.", "en": "Red in introductory courses (semesters 1–4), since students must be able to write code themselves. Amber in later courses."}},
+"INF1_U09":{"lvl": "y", "why": {"pl": "Projekt schematu warto zostawić studentowi. AI może pomagać w zapytaniach i implementacji, z obroną projektu.", "en": "Leave schema design to the student. AI may help with queries and implementation, with a project defence."}},
+"INF1_U10":{"lvl": "y", "why": {"pl": "Asystent kodu jest tu naturalny. Oceniaj poprawność analizy i interpretację wyników.", "en": "A coding assistant is natural here. Assess the correctness of the analysis and the interpretation of results."}},
+"INF1_U11":{"lvl": "y", "why": {"pl": "AI może wspierać prototypowanie i implementację. Decyzje projektowe i HCI podejmuje i broni student (pkt 2.1 polityki).", "en": "AI can support prototyping and implementation. The student makes and defends design and HCI decisions (policy 2.1)."}},
+"INF1_U12":{"lvl": "r", "why": {"pl": "Umiejętności administracyjne sprawdzane praktycznie w laboratorium, bez AI.", "en": "Administration skills assessed hands-on in the lab, without AI."}},
+"INF1_U13":{"lvl": "y", "why": {"pl": "AI może wspierać analizę. Uwaga na dane: nie wprowadzaj konfiguracji ani danych rzeczywistych systemów do niezatwierdzonych narzędzi.", "en": "AI can support the analysis. Mind the data: do not put configurations or data from real systems into unapproved tools."}},
+"INF1_U14":{"lvl": "y", "why": {"pl": "Konfiguracje chmurowe z pomocą AI to praktyka zawodowa. Weryfikacja przez działające wdrożenie i rozmowę.", "en": "Cloud configuration with AI help is professional practice. Verify through a working deployment and a conversation."}},
+"INF1_U15":{"lvl": "y", "why": {"pl": "Korekta językowa jest przykładem poziomu żółtego w polityce (pkt 3.1). Omówienie wyników i prezentację na żywo wykonuje student.", "en": "Language correction is a yellow-level example in the policy (3.1). The discussion of results and the live presentation are done by the student."}},
+"INF1_U16":{"lvl": "y", "why": {"pl": "Wstępny research z AI to przykład poziomu żółtego (pkt 3.1), z obowiązkiem weryfikacji źródeł.", "en": "AI-assisted preliminary research is a yellow-level example (policy 3.1); sources must be verified."}},
+"INF1_U17":{"lvl": "g", "why": {"pl": "Praca z AI jest treścią efektu. Ocenie podlega dobór narzędzia, sposób pracy i krytyczna selekcja wyników (pkt 3.2).", "en": "Working with AI is what this outcome is about. Assess tool selection, the way of working and critical selection of outputs (policy 3.2)."}},
+"INF1_U18":{"lvl": "r", "why": {"pl": "Debata i argumentacja na żywo. Przygotowanie może być żółte, ale sama ocena odbywa się bez AI.", "en": "Live debate and argument. Preparation may be yellow, but the assessment itself is without AI."}},
+"INF1_U19":{"lvl": "y", "why": {"pl": "AI może wspierać organizację pracy. Oceniaj proces: kamienie milowe i historię zmian (pkt 3.2).", "en": "AI can support organising work. Assess the process: milestones and change history (policy 3.2)."}},
+"INF1_U20":{"lvl": "y", "why": {"pl": "Obowiązują też zasady podmiotu, w którym odbywa się praca. Szczególna ochrona danych klienta.", "en": "The host organisation's rules also apply. Client data needs particular protection."}},
+"INF1_U21":{"lvl": "r", "why": {"pl": "Kompetencja interpersonalna, oceniana w bezpośredniej interakcji.", "en": "An interpersonal competence, assessed in direct interaction."}},
+"INF1_U22":{"lvl": "g", "why": {"pl": "AI jako tutor wspiera samodzielną naukę. Oceniaj refleksję nad procesem uczenia się.", "en": "AI as a tutor supports self-directed learning. Assess reflection on the learning process."}},
+"INF1_U23":{"lvl": "r", "why": {"pl": "Kompetencję językową wykazuje się bez tłumaczenia maszynowego. Tłumaczenie z AI to przykład poziomu żółtego, więc może dotyczyć tylko przygotowania.", "en": "Language competence is shown without machine translation. AI translation is a yellow-level example, so it can apply to preparation only."}},
+"INF1_K01":{"lvl": "y", "why": {"pl": "Refleksja może dotyczyć także tego, czego student nauczył się z AI, a czego nie.", "en": "Reflection can also cover what the student did and did not learn with AI."}},
+"INF1_K02":{"lvl": "g", "why": {"pl": "Krytyczna selekcja wyników algorytmu to wprost element oceny w pkt 3.2 polityki.", "en": "Critical selection of algorithm outputs is explicitly part of assessment in policy 3.2."}},
+"INF1_K03":{"lvl": "y", "why": {"pl": "Dyskusja etyczna może korzystać z AI do eksploracji stanowisk. Ocena własnych postaw jest samodzielna.", "en": "Ethical discussion may use AI to explore positions. Evaluating one's own attitudes is independent work."}},
+"INF1_K04":{"lvl": "y", "why": {"pl": "AI może wspierać przygotowanie działań. Ocenia się zaangażowanie i realizację.", "en": "AI can support preparing activities. Engagement and delivery are what is assessed."}},
+"INF1_K05":{"lvl": "y", "why": {"pl": "AI jako partner do burzy mózgów (pkt 3.1). Uzasadnienie wyboru należy do studenta.", "en": "AI as a brainstorming partner (policy 3.1). Justifying the choice belongs to the student."}},
+"INF1_K06":{"lvl": "g", "why": {"pl": "Odpowiedzialność za skutki działań z AI zawsze ponosi użytkownik (pkt 2.2). Odpowiedzialne użycie AI może być wprost oceniane.", "en": "Users always bear responsibility for the effects of work done with AI (policy 2.2). Responsible AI use can be assessed directly."}}
+},
+/* Reguły zależne od przedmiotu: od podanego semestru efekt dostaje inne światło. */
+"reguly":[
+ {"efekt":"INF1_U08","odSemestru":5,"poziom":"y"}
+]
+};
+})(window.SYLLABAI);

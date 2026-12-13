@@ -55,7 +55,10 @@ Dokumentacja GitHub: https://docs.github.com/en/pages/getting-started-with-githu
 | `dist/ui.js` | Komunikaty interfejsu w obu językach |
 | `dist/app.js` | Wyszukiwanie, kopiowanie, panel polityki i edytor |
 | `dist/styles.css` | Układ i wygląd |
-| `dist/kreator/kreator.js` | Kreator wpisów do sylabusów: logika, teksty PL/EN, 16 metod weryfikacji, efekty i przedmioty kierunku Informatyka |
+| `dist/kreator/kreator.js` | Kreator wpisów do sylabusów: logika; dane wczytuje z `dist/kreator/dane/` |
+| `dist/kreator/dane/teksty.js`, `metody.js`, `kierunki.js` | Teksty PL/EN, 16 metod weryfikacji i słowniki, lista kierunków (edytowane ręcznie) |
+| `dist/kreator/dane/kierunki/informatyka.js` | Efekty i przedmioty kierunku Informatyka (generowane przez `scripts/kreator-dane/gen.py`) |
+| `dist/kreator/dane/kierunki/informatyka-podpowiedzi.js` | Proponowane światła i uzasadnienia dla efektów (edytowane ręcznie) |
 | `dist/kreator/kreator.css` | Wygląd kreatora (style ograniczone do `#kreator`, zmienne z `styles.css`) |
 | `dist/assets/polityka-ai-swps-2026.pdf` | Oryginalny dokument uczelni |
 | `scripts/translate-policy.cjs` | Odtwarzanie tablicy ręcznie opracowanych tłumaczeń polityki; wymaga Node.js tylko do uruchomienia tego narzędzia |

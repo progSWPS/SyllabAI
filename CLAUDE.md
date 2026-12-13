@@ -40,7 +40,9 @@ Odpowiadaj po polsku, zwięźle.
 | --- | --- |
 | `dist/` | Publikowana strona (PL). Szczegóły w `README.md` i `DEVELOPMENT.md`. |
 | `dist/en/` | Wersja angielska. |
-| `dist/kreator/` | Kreator wpisów zintegrowany ze stroną. `kreator.js` i `kreator.css` są źródłem prawdy: zmiany wprowadzaj tutaj. |
+| `dist/kreator/` | Kreator wpisów zintegrowany ze stroną. `kreator.js` (logika) i `kreator.css` są źródłem prawdy. |
+| `dist/kreator/dane/` | Dane kreatora, edytowane ręcznie: `teksty.js` (teksty PL/EN, oznaczenia), `metody.js` (16 metod, zakresy, słowniki), `kierunki.js` (lista kierunków). |
+| `dist/kreator/dane/kierunki/` | `<kierunek>.js`: **generowany** przez `gen.py` (efekty i przedmioty), nie edytuj ręcznie. `<kierunek>-podpowiedzi.js`: **ręczny** (światła i uzasadnienia efektów, reguły semestralne). |
 | `kreator/zrodlo/` | Archiwalna samodzielna wersja kreatora v0.3. Nie jest publikowana ani edytowana. |
 | `scripts/kreator-dane/` | Skrypty budujące dane kreatora z kart przedmiotów i matrycę efektów. |
 | `materialy/` | Lokalne materiały źródłowe kierunków. Nie trafiają do repozytorium. |
@@ -58,6 +60,7 @@ Odpowiadaj po polsku, zwięźle.
 - **Tryb prosty** jest domyślny. Punktem wyjścia jest jedna z 16 metod weryfikacji z systemu Sylabus Uniwersytetu SWPS.
 - **Tryb zaawansowany** korzysta z kart przedmiotów. Obecnie obsługuje kierunek Informatyka / Computer Science.
 - **Domyślne poziomy** dla 16 metod to propozycje skalibrowane do matrycy decyzyjnej Modelu Sygnalizacji Świetlnej (oprac. Maciej Kościelniak). Zmiana domyślnego poziomu wymaga uzasadnienia w `docs/decyzje.md`.
+- **Aktualizacja danych:** teksty, metody i podpowiedzi zmieniasz w plikach `dist/kreator/dane/`; efekty i przedmioty tylko przez ponowne uruchomienie `scripts/kreator-dane/gen.py` na materiałach źródłowych. Potem testy, commit i push.
 - **Nie wymyślaj** efektów uczenia się, kodów ani przedmiotów. Dane pochodzą wyłącznie z materiałów źródłowych.
 - **Odwołania do polityki** podawaj z numerem punktu załącznika do Zarządzenia nr 55/2026. Treść punktów jest w `dist/policy.js`, oryginał w `dist/assets/polityka-ai-swps-2026.pdf`.
 - **Nie dodawaj zewnętrznych zależności.** Strona działa bez kompilacji i bez CDN.
@@ -66,7 +69,7 @@ Odpowiadaj po polsku, zwięźle.
 
 1. Materiały źródłowe trafiają do `materialy/<kierunek>/`: efekty kierunkowe (program studiów), plan studiów, karty przedmiotów. Opis jest w `materialy/README.md`.
 2. Dane generują skrypty z `scripts/kreator-dane/`; opis w ich README.
-3. Nowy kierunek to nowa pozycja w liście kierunków kreatora, nowy zestaw efektów i nowa lista przedmiotów. Przed wdrożeniem pokaż Pawłowi anomalie wykryte w kartach.
+3. Nowy kierunek to nowa pozycja w `dist/kreator/dane/kierunki.js`, plik generowany `dane/kierunki/<kierunek>.js` i ręczny `dane/kierunki/<kierunek>-podpowiedzi.js`. Przed wdrożeniem pokaż Pawłowi anomalie wykryte w kartach.
 
 ## Podgląd lokalny
 

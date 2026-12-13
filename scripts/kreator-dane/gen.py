@@ -140,3 +140,43 @@ json.dump({"courses":courses,"uncovered":sorted(({f"INF1_W{i:02d}" for i in rang
 print('uncovered',sorted(({f"INF1_W{i:02d}" for i in range(1,19)}|{f"INF1_U{i:02d}" for i in range(1,24)}|{f"INF1_K{i:02d}" for i in range(1,7)})-covered))
 for c in courses:
     if c['flags']: print(c['pl'],'::',[f['pl'] for f in c['flags']])
+
+# ---------------------------------------------------------------------------
+# Efekty kierunkowe (PL z programu .docx, EN z tłumaczenia .pdf) i plik danych kreatora
+# ---------------------------------------------------------------------------
+import subprocess
+EF_PL=os.path.join(MAT,'program','Efekty uczenia się z wniosku.docx')
+EF_EN=os.path.join(MAT,'program','en_Efekty uczenia się z wniosku, 2023.pdf')
+CODE=r'INF1_[WUK]\d\d'
+
+def efekty_pl(path):
+    t=subprocess.run(['pandoc',path,'-t','plain','--columns=3000'],capture_output=True,text=True,check=True).stdout
+    out={}
+    for m in re.finditer(r'('+CODE+r')\s+(.+)',t):
+        out.setdefault(m.group(1),re.sub(r'\s+',' ',m.group(2).replace('|',' ')).strip().rstrip(';.').strip())
+    return out
+
+def efekty_en(path):
+    t=subprocess.run(['pdftotext','-layout',path,'-'],capture_output=True,text=True,check=True).stdout
+    out={};cur=None
+    for line in t.splitlines():
+        m=re.match(r'\s*('+CODE+r')\s+(.*)',line)
+        if m: cur=m.group(1); out[cur]=m.group(2).strip(); continue
+        if cur and re.match(r'\s{8,}\S',line) and not re.search(r'Study program|^\s+\d+\s*$|Knowledge:|Skills:|Social competences:|The field outcome',line):
+            out[cur]+=' '+line.strip()
+        elif cur and line.strip(): cur=None
+    return {k:re.sub(r'\s+',' ',v.replace('​','')).strip().rstrip(';.').strip() for k,v in out.items()}
+
+epl=efekty_pl(EF_PL); een=efekty_en(EF_EN)
+kody=sorted(epl,key=lambda k:('WUK'.index(k[5]),int(k[6:])))
+brak=[k for k in kody if k not in een]
+if brak: print('UWAGA: brak tłumaczenia EN dla',brak)
+efekty=[{"id":k,"cat":k[5],"pl":epl[k],"en":een.get(k,"")} for k in kody]
+OUTJS=os.path.join(REPO,'dist','kreator','dane','kierunki',KIER+'.js')
+os.makedirs(os.path.dirname(OUTJS),exist_ok=True)
+with open(OUTJS,'w',encoding='utf-8') as f:
+    f.write('/* PLIK GENEROWANY przez scripts/kreator-dane/gen.py z materiałów w materialy/'+KIER+'/.\n'
+            '   Nie edytuj ręcznie: zmiany zostaną nadpisane. Poziomy i uzasadnienia: '+KIER+'-podpowiedzi.js. */\n')
+    f.write('(function(S){S.dane=S.dane||{};\n')
+    f.write('S.dane['+json.dumps(KIER)+']={\n"efekty":'+json.dumps(efekty,ensure_ascii=False,indent=0)+',\n"przedmioty":'+json.dumps(courses,ensure_ascii=False,separators=(',',':'))+'\n};\n})(window.SYLLABAI=window.SYLLABAI||{});\n')
+print('zapisano',os.path.relpath(OUTJS,REPO),len(efekty),'efektów,',len(courses),'przedmiotów')
