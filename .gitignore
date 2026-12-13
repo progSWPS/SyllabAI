@@ -1,0 +1,15 @@
+# Local files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+__pycache__/
+node_modules/
+
+# Lokalne materiały źródłowe kierunków (dokumenty wewnętrzne uczelni) — nie publikować
+materialy/*
+!materialy/README.md
+
+# Ustawienia osobiste Claude Code
+.claude/settings.local.json

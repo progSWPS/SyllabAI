@@ -1,0 +1,300 @@
+{
+  "pl": {
+    "engine": "4.14.1",
+    "runs": [
+      {
+        "state": "initial",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": [
+              {
+                "target": [
+                  "#poziom-czerwony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zolty > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zielony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ● ●</span>"
+              },
+              {
+                "target": [
+                  ".placeholder-icon"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<div class=\"placeholder-icon\" aria-hidden=\"true\">↳</div>"
+              },
+              {
+                "target": [
+                  ".search-label > span[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span aria-hidden=\"true\">⌕</span>"
+              }
+            ]
+          }
+        ],
+        "passes": 45
+      },
+      {
+        "state": "expanded",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": [
+              {
+                "target": [
+                  "#poziom-czerwony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zolty > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zielony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ● ●</span>"
+              },
+              {
+                "target": [
+                  ".placeholder-icon"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<div class=\"placeholder-icon\" aria-hidden=\"true\">↳</div>"
+              },
+              {
+                "target": [
+                  ".search-label > span[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span aria-hidden=\"true\">⌕</span>"
+              }
+            ]
+          }
+        ],
+        "passes": 46
+      },
+      {
+        "state": "editor",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": [
+              {
+                "target": [
+                  "#closeEditor"
+                ],
+                "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                "html": "<button id=\"closeEditor\" class=\"icon-button\" aria-label=\"Zamknij redakcję\">×</button>"
+              }
+            ]
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "policy",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": [
+              {
+                "target": [
+                  ".policy-quote > p:nth-child(7)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": [
+              {
+                "target": [
+                  "#closePolicy"
+                ],
+                "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                "html": "<button type=\"button\" id=\"closePolicy\" class=\"icon-button\" aria-label=\"Zamknij fragment polityki\">×</button>"
+              }
+            ]
+          }
+        ],
+        "passes": 21
+      }
+    ]
+  },
+  "en": {
+    "engine": "4.14.1",
+    "runs": [
+      {
+        "state": "initial",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": [
+              {
+                "target": [
+                  "#poziom-czerwony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zolty > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zielony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ● ●</span>"
+              },
+              {
+                "target": [
+                  ".placeholder-icon"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<div class=\"placeholder-icon\" aria-hidden=\"true\">↳</div>"
+              },
+              {
+                "target": [
+                  ".search-label > span[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span aria-hidden=\"true\">⌕</span>"
+              }
+            ]
+          }
+        ],
+        "passes": 45
+      },
+      {
+        "state": "expanded",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": [
+              {
+                "target": [
+                  "#poziom-czerwony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zolty > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ●</span>"
+              },
+              {
+                "target": [
+                  "#poziom-zielony > .light-top > .dots[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span class=\"dots\" aria-hidden=\"true\">● ● ●</span>"
+              },
+              {
+                "target": [
+                  ".placeholder-icon"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<div class=\"placeholder-icon\" aria-hidden=\"true\">↳</div>"
+              },
+              {
+                "target": [
+                  ".search-label > span[aria-hidden=\"true\"]"
+                ],
+                "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+                "html": "<span aria-hidden=\"true\">⌕</span>"
+              }
+            ]
+          }
+        ],
+        "passes": 46
+      },
+      {
+        "state": "editor",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": [
+              {
+                "target": [
+                  "#closeEditor"
+                ],
+                "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                "html": "<button id=\"closeEditor\" class=\"icon-button\" aria-label=\"Close the editor\">×</button>"
+              }
+            ]
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "policy",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": [
+              {
+                "target": [
+                  ".policy-quote > p:nth-child(6)"
+                ],
+                "summary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Tool transparency — when AI tools are used, the way the tool is used and the process leading to the result provide evidence of the student’s contribution. The assessor may require material documenting the evolution of prompts and the selection of outputs.</p>"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "nodes": [
+              {
+                "target": [
+                  "#closePolicy"
+                ],
+                "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+                "html": "<button type=\"button\" id=\"closePolicy\" class=\"icon-button\" aria-label=\"Close policy excerpt\">×</button>"
+              }
+            ]
+          }
+        ],
+        "passes": 21
+      }
+    ]
+  }
+}

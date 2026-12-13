@@ -1,0 +1,70 @@
+# SyllabAI — instrukcje dla Claude Code
+
+Statyczna strona „AI w dydaktyce projektowania” (Wydział Projektowania, Uniwersytet SWPS) z wbudowanym kreatorem wpisów o użyciu AI do sylabusów.
+
+- Właściciel projektu: Paweł Róg. Autor strony: David Sypniewski.
+- Repozytorium: https://github.com/progSWPS/SyllabAI (gałąź `main`).
+- Folder lokalny: ścieżka w `CLAUDE.local.md` (plik lokalny, poza repozytorium).
+- Publikacja: GitHub Pages przez workflow `.github/workflows/pages.yml`, który publikuje tylko `dist/`. Adres: https://progswps.github.io/SyllabAI/
+
+Odpowiadaj po polsku, zwięźle.
+
+## Zasady pracy (obowiązkowe)
+
+1. **Najpierw propozycja, potem zmiana.** Przed każdą zmianą plików opisz, co zmienisz, w których plikach i dlaczego, i poczekaj na zgodę. Bez pytania wolno tylko czytać pliki, uruchamiać podgląd i testy.
+2. **Układ strony jest zamrożony.** Zmieniaj wyłącznie sekcję `#sylabusy` w `dist/index.html` i `dist/en/index.html` oraz pliki kreatora. Inne sekcje, nawigacja, nagłówek, stopka i globalne style w `dist/styles.css` zmieniasz tylko na wyraźną prośbę.
+3. **Obie wersje językowe razem.** Każda zmiana treści lub interfejsu dotyczy `dist/` (PL) i `dist/en/` (EN). Identyfikatory sekcji muszą być takie same w obu wersjach.
+4. **Dostępność: WCAG 2.2 AA.** Kolor nigdy nie jest jedynym nośnikiem informacji. Cele dotykowe mają co najmniej 44 px. Fokus jest widoczny. Komunikaty idą przez `aria-live`. Sprawdzaj klawiaturą i na wąskim ekranie (≤ 400 px). Raport bazowy: `review/wcag22-aa-2026-12-09.md`.
+5. **Repozytorium i folder lokalny są zsynchronizowane** (procedura poniżej).
+6. **Uwagi użytkowników** są w `docs/uwagi-uzytkownikow.md`. Po wdrożeniu uwagi zmień jej status w tym pliku.
+
+## Synchronizacja
+
+- Źródłem prawdy jest gałąź `main` na GitHubie.
+- **Na początku sesji:** `git status` i `git pull --ff-only`. Jeśli są lokalne niezatwierdzone zmiany, nie nadpisuj ich: zapytaj.
+- **Po zatwierdzonej zmianie:** jeden commit na jedną logiczną zmianę, opis po polsku w trybie rozkazującym (np. „Dodaj pole przedmiotu w kreatorze”). Potem `git push origin main`. Push publikuje stronę, więc zapytaj przed pushem, jeśli zmiana nie była wprost zatwierdzona do publikacji.
+- **Gdy folder lokalny jest niedostępny** (np. sesja w chmurze): sklonuj repozytorium, pracuj na klonie i wypchnij zmiany. Przy najbliższej sesji z dostępem do folderu najpierw wykonaj `git pull --ff-only`.
+- **Nigdy** nie używaj `git push --force`, `git reset --hard` ani nie przepisuj historii. Przy konflikcie zatrzymaj się i zapytaj.
+- `materialy/` nie trafia do repozytorium (`.gitignore`). Nie dodawaj tych plików wymuszeniem (`git add -f`).
+
+## Struktura
+
+| Ścieżka | Zawartość |
+| --- | --- |
+| `dist/` | Publikowana strona (PL). Szczegóły w `README.md` i `DEVELOPMENT.md`. |
+| `dist/en/` | Wersja angielska. |
+| `dist/kreator/` | Kreator wpisów zintegrowany ze stroną (powstaje w etapie B). |
+| `kreator/zrodlo/` | Samodzielna wersja kreatora v0.3, punkt wyjścia integracji. Nie jest publikowana. |
+| `scripts/kreator-dane/` | Skrypty budujące dane kreatora z kart przedmiotów i matrycę efektów. |
+| `materialy/` | Lokalne materiały źródłowe kierunków. Nie trafiają do repozytorium. |
+| `docs/` | Uwagi użytkowników i decyzje projektowe. |
+| `review/` | Raport WCAG i narzędzia kontroli. Nie publikować. |
+
+## Kreator: ustalenia
+
+- **Oznaczenia poziomów** zgodne ze stroną:
+  - PL: `[•] CZERWONE`, `[••] ŻÓŁTE`, `[•••] ZIELONE`;
+  - EN: `[•] RED`, `[••] AMBER`, `[•••] GREEN`;
+  - poziomy łączone zawsze od najwyższego: `[•••][••][•] ZIELONE / ŻÓŁTE / CZERWONE`.
+- **Format wpisu do sylabusu:** `Nazwa metody: [••][•] ŻÓŁTE / CZERWONE >> wytyczne`.
+- **Kolory** pochodzą ze zmiennych strony: `--red`, `--amber`, `--green`. Nie wprowadzaj nowej palety ani fontów.
+- **Tryb prosty** jest domyślny. Punktem wyjścia jest jedna z 16 metod weryfikacji z systemu Sylabus Uniwersytetu SWPS.
+- **Tryb zaawansowany** korzysta z kart przedmiotów. Obecnie obsługuje kierunek Informatyka / Computer Science.
+- **Domyślne poziomy** dla 16 metod to propozycje skalibrowane do matrycy decyzyjnej Modelu Sygnalizacji Świetlnej (oprac. Maciej Kościelniak). Zmiana domyślnego poziomu wymaga uzasadnienia w `docs/decyzje.md`.
+- **Nie wymyślaj** efektów uczenia się, kodów ani przedmiotów. Dane pochodzą wyłącznie z materiałów źródłowych.
+- **Odwołania do polityki** podawaj z numerem punktu załącznika do Zarządzenia nr 55/2026. Treść punktów jest w `dist/policy.js`, oryginał w `dist/assets/polityka-ai-swps-2026.pdf`.
+- **Nie dodawaj zewnętrznych zależności.** Strona działa bez kompilacji i bez CDN.
+
+## Dodanie nowego kierunku
+
+1. Materiały źródłowe trafiają do `materialy/<kierunek>/`: efekty kierunkowe (program studiów), plan studiów, karty przedmiotów. Opis jest w `materialy/README.md`.
+2. Dane generują skrypty z `scripts/kreator-dane/`; opis w ich README.
+3. Nowy kierunek to nowa pozycja w liście kierunków kreatora, nowy zestaw efektów i nowa lista przedmiotów. Przed wdrożeniem pokaż Pawłowi anomalie wykryte w kartach.
+
+## Podgląd lokalny
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+Polska wersja: http://localhost:8000/, angielska: http://localhost:8000/en/
