@@ -16,3 +16,6 @@ materialy/*
 
 # Notatki robocze (uwagi użytkowników, decyzje, usterki źródeł) — tylko lokalnie, nie publikować
 docs/
+
+# Lokalne dane osobiste dla Claude Code (ścieżki, ID dokumentów) — nie publikować
+CLAUDE.local.md
