@@ -46,7 +46,7 @@ Odpowiadaj po polsku, zwięźle.
 | `kreator/zrodlo/` | Archiwalna samodzielna wersja kreatora v0.3. Nie jest publikowana ani edytowana. |
 | `scripts/kreator-dane/` | Skrypty budujące dane kreatora z kart przedmiotów i matrycę efektów. |
 | `materialy/` | Lokalne materiały źródłowe kierunków. Nie trafiają do repozytorium. |
-| `docs/` | Uwagi użytkowników i decyzje projektowe. |
+| `docs/` | Uwagi użytkowników, decyzje projektowe, usterki materiałów źródłowych (`zrodla-uwagi.md`). |
 | `review/` | Raport WCAG i narzędzia kontroli. Nie publikować. |
 
 ## Kreator: ustalenia
@@ -60,7 +60,7 @@ Odpowiadaj po polsku, zwięźle.
 - **Tryb prosty** jest domyślny. Punktem wyjścia jest jedna z 16 metod weryfikacji z systemu Sylabus Uniwersytetu SWPS.
 - **Tryb zaawansowany** korzysta z kart przedmiotów. Obecnie obsługuje kierunek Informatyka / Computer Science.
 - **Domyślne poziomy** dla 16 metod to propozycje skalibrowane do matrycy decyzyjnej Modelu Sygnalizacji Świetlnej (oprac. Maciej Kościelniak). Zmiana domyślnego poziomu wymaga uzasadnienia w `docs/decyzje.md`.
-- **Aktualizacja danych:** teksty, metody i podpowiedzi zmieniasz w plikach `dist/kreator/dane/`; efekty i przedmioty tylko przez ponowne uruchomienie `scripts/kreator-dane/gen.py` na materiałach źródłowych. Potem testy, commit i push.
+- **Aktualizacja danych:** teksty, metody i podpowiedzi zmieniasz w plikach `dist/kreator/dane/`; efekty i przedmioty tylko przez ponowne uruchomienie `scripts/kreator-dane/gen.py` na materiałach źródłowych; po każdym uruchomieniu zaktualizuj `docs/zrodla-uwagi.md` (usterki źródeł, zmiany tekstów, anomalie kart). Potem testy, commit i push.
 - **Nie wymyślaj** efektów uczenia się, kodów ani przedmiotów. Dane pochodzą wyłącznie z materiałów źródłowych.
 - **Odwołania do polityki** podawaj z numerem punktu załącznika do Zarządzenia nr 55/2026. Treść punktów jest w `dist/policy.js`, oryginał w `dist/assets/polityka-ai-swps-2026.pdf`.
 - **Nie dodawaj zewnętrznych zależności.** Strona działa bez kompilacji i bez CDN.
