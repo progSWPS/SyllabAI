@@ -6,7 +6,11 @@
       "Bash(git log:*)",
       "Bash(git fetch:*)",
       "Bash(git pull --ff-only:*)",
-      "Bash(python3 -m http.server:*)"
+      "Bash(python3 -m http.server:*)",
+      "Bash(node review/tools/kreator-testy.js:*)",
+      "Bash(NODE_PATH=/tmp/syllabai-testy/node_modules node review/tools/kreator-testy.js:*)",
+      "Bash(python3 scripts/kreator-dane/gen.py:*)",
+      "Bash(KIERUNEK=* python3 scripts/kreator-dane/gen.py:*)"
     ],
     "ask": [
       "Bash(git add:*)",
