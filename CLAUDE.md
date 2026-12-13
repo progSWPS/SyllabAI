@@ -25,7 +25,8 @@ Odpowiadaj po polsku, zwięźle.
 - **Po zatwierdzonej zmianie:** jeden commit na jedną logiczną zmianę, opis po polsku w trybie rozkazującym (np. „Dodaj pole przedmiotu w kreatorze”). Potem `git push origin main`. Push publikuje stronę, więc zapytaj przed pushem, jeśli zmiana nie była wprost zatwierdzona do publikacji.
 - **Gdy folder lokalny jest niedostępny** (np. sesja w chmurze): sklonuj repozytorium, pracuj na klonie i wypchnij zmiany. Przy najbliższej sesji z dostępem do folderu najpierw wykonaj `git pull --ff-only`.
 - **Nigdy** nie używaj `git push --force`, `git reset --hard` ani nie przepisuj historii. Przy konflikcie zatrzymaj się i zapytaj.
-- `materialy/` nie trafia do repozytorium (`.gitignore`). Nie dodawaj tych plików wymuszeniem (`git add -f`).
+- `materialy/` i `docs/` nie trafiają do repozytorium (`.gitignore`). Nie dodawaj tych plików wymuszeniem (`git add -f`).
+- W sesji bez dostępu do folderu lokalnego `docs/` jest niedostępny: zmiany, które należałoby wpisać do tych plików, podaj Pawłowi do naniesienia lokalnie.
 
 ## Śledzenie uwag
 
@@ -46,7 +47,7 @@ Odpowiadaj po polsku, zwięźle.
 | `kreator/zrodlo/` | Archiwalna samodzielna wersja kreatora v0.3. Nie jest publikowana ani edytowana. |
 | `scripts/kreator-dane/` | Skrypty budujące dane kreatora z kart przedmiotów i matrycę efektów. |
 | `materialy/` | Lokalne materiały źródłowe kierunków. Nie trafiają do repozytorium. |
-| `docs/` | Uwagi użytkowników, decyzje projektowe, usterki materiałów źródłowych (`zrodla-uwagi.md`). |
+| `docs/` | Uwagi użytkowników, decyzje projektowe, usterki materiałów źródłowych (`zrodla-uwagi.md`). Tylko lokalnie: nie trafia do repozytorium (`.gitignore`). |
 | `review/` | Raport WCAG i narzędzia kontroli, w tym testy kreatora (`review/tools/kreator-testy.js`). Nie publikować. |
 
 ## Kreator: ustalenia

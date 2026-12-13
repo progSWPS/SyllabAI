@@ -13,3 +13,6 @@ materialy/*
 
 # Ustawienia osobiste Claude Code
 .claude/settings.local.json
+
+# Notatki robocze (uwagi użytkowników, decyzje, usterki źródeł) — tylko lokalnie, nie publikować
+docs/
