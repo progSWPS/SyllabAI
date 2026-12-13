@@ -1,0 +1,160 @@
+/* Testy kreatora wpisów (dist/kreator/). Uruchamiaj po każdej zmianie kreatora lub jego danych.
+   Sprawdza w wersji PL i EN:
+   - scenariusz: format wpisu, wpis z zielonym, deklaracja, komunikat po dodaniu, tryb zaawansowany;
+   - brak błędów w konsoli i brak przewijania w poziomie (1366 px i 390 px);
+   - obsługę klawiaturą (pola wyboru efektów, karty metod, fokus po przebudowie);
+   - dostępność: axe-core, reguły WCAG 2.0/2.1/2.2 A i AA, oba tryby, 1366 px i 390 px.
+   Wynik: lista OK/BŁĄD i kod wyjścia 0 (wszystko zaliczone) lub 1.
+
+   Uruchomienie (zależności tylko do testów, poza repozytorium):
+     mkdir -p /tmp/syllabai-testy && cd /tmp/syllabai-testy
+     npm install playwright axe-core && npx playwright install chromium
+     NODE_PATH=/tmp/syllabai-testy/node_modules node <repo>/review/tools/kreator-testy.js
+   Skrypt sam uruchamia serwer `python3 -m http.server` dla dist/ na porcie 8765 (zmienna PORT). */
+const path = require('path');
+const fs = require('fs');
+const { spawn } = require('child_process');
+const { chromium } = require('playwright');
+
+const PORT = process.env.PORT || '8765';
+const BASE = `http://localhost:${PORT}`;
+const DIST = path.resolve(__dirname, '..', '..', 'dist');
+const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+let failed = 0;
+function check(name, ok, detail) {
+  if (!ok) failed++;
+  console.log((ok ? 'OK    ' : 'BŁĄD  ') + name + (ok || detail === undefined ? '' : '  →  ' + JSON.stringify(detail).slice(0, 400)));
+}
+
+async function waitForServer() {
+  for (let i = 0; i < 50; i++) {
+    try { const r = await fetch(BASE + '/'); if (r.ok) return; } catch (e) { /* jeszcze nie działa */ }
+    await new Promise(r => setTimeout(r, 200));
+  }
+  throw new Error('Serwer podglądu nie wystartował na ' + BASE);
+}
+
+async function openPage(browser, url, width, height) {
+  const p = await browser.newPage({ viewport: { width, height } });
+  p._errs = [];
+  p.on('pageerror', e => p._errs.push(e.message));
+  p.on('console', m => { if (m.type() === 'error') p._errs.push(m.text()); });
+  await p.goto(url + '#sylabusy');
+  await p.waitForSelector('#kreator [data-m16="1"]', { timeout: 10000 });
+  return p;
+}
+
+const text = (p, sel) => p.textContent(sel);
+const scrollW = p => p.evaluate(() => document.documentElement.scrollWidth);
+
+async function axeRun(p) {
+  await p.addScriptTag({ content: AXE });
+  return p.evaluate(async tags => {
+    const r = await axe.run(document.getElementById('kreator'), { runOnly: { type: 'tag', values: tags } });
+    return r.violations.map(v => v.id + ' (' + v.nodes.length + ')');
+  }, TAGS);
+}
+
+async function scenario(browser, lang) {
+  const url = BASE + (lang === 'en' ? '/en/' : '/');
+  const L = lang === 'en'
+    ? { yr: '[••][•] AMBER / RED', gyr: '[•••][••][•] GREEN / AMBER / RED', toast: 'Entry added to the list', canva: 'Canva', course: 'Object-Oriented Programming', adv: '[••] AMBER' }
+    : { yr: '[••][•] ŻÓŁTE / CZERWONE', gyr: '[•••][••][•] ZIELONE / ŻÓŁTE / CZERWONE', toast: 'Dodano wpis do listy', canva: 'Canvie', course: 'Programowanie obiektowe', adv: '[••] ŻÓŁTE' };
+  const p = await openPage(browser, url, 1366, 900);
+  const tag = lang.toUpperCase() + ': ';
+
+  await p.click('[data-m16="5"]');
+  const e5 = await text(p, '#kr-sText');
+  check(tag + 'metoda 5 – format „Nazwa: ' + L.yr + ' >> …”', e5.includes(': ' + L.yr + ' >> '), e5.slice(0, 120));
+
+  await p.click('[data-m16="6"]');
+  await p.click('#kreator [data-slevel="g"]');
+  const e6 = await text(p, '#kr-sText');
+  check(tag + 'metoda 6 z zielonym – poziomy od najwyższego', e6.includes(L.gyr), e6.slice(0, 120));
+
+  await p.click('[data-stab="decl"]');
+  const decl = await text(p, '#kr-sText');
+  check(tag + 'deklaracja zawiera klauzulę pkt 2.3 (Canva)', decl.includes(L.canva) && decl.includes('2.3'));
+  await p.click('[data-stab="entry"]');
+
+  await p.fill('#kr-sCourse', L.course);
+  await p.click('[data-m16="7"]');
+  await p.click('#kr-sAdd');
+  await p.waitForTimeout(200);
+  check(tag + 'komunikat po dodaniu wpisu', (await text(p, '#toast')).includes(L.toast));
+
+  await p.click('#kr-mode-adv');
+  await p.waitForTimeout(200);
+  const adv = await text(p, '#kr-textout');
+  check(tag + 'tryb zaawansowany generuje wpisy w nowym formacie', adv.includes(L.adv + ' >> '), adv.slice(0, 160));
+
+  check(tag + 'atrybut lang strony bez zmian', (await p.evaluate(() => document.documentElement.lang)).startsWith(lang));
+  check(tag + 'brak przewijania w poziomie (1366 px)', (await scrollW(p)) <= 1366);
+  check(tag + 'brak błędów w konsoli', p._errs.length === 0, p._errs);
+  await p.close();
+
+  const m = await openPage(browser, url, 390, 844);
+  await m.click('[data-m16="9"]');
+  check(tag + 'brak przewijania w poziomie (390 px)', (await scrollW(m)) <= 390);
+  check(tag + 'brak błędów w konsoli (390 px)', m._errs.length === 0, m._errs);
+  await m.close();
+}
+
+async function keyboard(browser) {
+  const p = await openPage(browser, BASE + '/', 1366, 900);
+  await p.click('#kr-mode-adv');
+  const before = await text(p, '#kr-selrow');
+  await p.click('[data-oid="INF1_W04"] .kr-otext');
+  check('Klawiatura: kliknięcie tekstu efektu przełącza wybór', before !== await text(p, '#kr-selrow'));
+  await p.focus('#kr-cb-INF1_U04');
+  const s1 = await text(p, '#kr-selrow');
+  await p.keyboard.press('Space');
+  check('Klawiatura: spacja na polu efektu przełącza wybór', s1 !== await text(p, '#kr-selrow'));
+  const labelled = await p.evaluate(() => document.getElementById('kr-cb-INF1_U04').getAttribute('aria-labelledby').split(' ').every(i => document.getElementById(i)));
+  check('Klawiatura: etykiety pól efektów istnieją (aria-labelledby)', labelled);
+  await p.click('#kr-mode-simple');
+  await p.focus('[data-m16="4"]');
+  await p.keyboard.press('Enter');
+  check('Klawiatura: po Enter na karcie metody fokus zostaje na karcie', (await p.evaluate(() => document.activeElement.dataset.m16)) === '4');
+  check('Klawiatura: Enter wybiera metodę', (await text(p, '#kr-sText')).length > 20);
+  check('Klawiatura: brak błędów w konsoli', p._errs.length === 0, p._errs);
+  await p.close();
+}
+
+async function accessibility(browser) {
+  for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
+    for (const w of [1366, 390]) {
+      const p = await openPage(browser, url, w, 900);
+      await p.click('[data-m16="7"]');
+      await p.click('#kr-sOutDetails summary');
+      check(`axe ${lang} ${w} px, tryb prosty: 0 naruszeń`, (await axeRun(p)).length === 0, await axeRun(p));
+      await p.click('#kr-mode-adv');
+      const v = await axeRun(p);
+      check(`axe ${lang} ${w} px, tryb zaawansowany: 0 naruszeń`, v.length === 0, v);
+      await p.close();
+    }
+  }
+}
+
+(async () => {
+  const server = spawn('python3', ['-m', 'http.server', PORT, '--directory', DIST], { stdio: 'ignore' });
+  let browser;
+  try {
+    await waitForServer();
+    browser = await chromium.launch();
+    await scenario(browser, 'pl');
+    await scenario(browser, 'en');
+    await keyboard(browser);
+    await accessibility(browser);
+  } catch (e) {
+    failed++;
+    console.log('BŁĄD  przerwano testy: ' + e.message);
+  } finally {
+    if (browser) await browser.close();
+    server.kill();
+  }
+  console.log(failed ? `\n${failed} test(ów) niezaliczonych.` : '\nWszystkie testy zaliczone.');
+  process.exit(failed ? 1 : 0);
+})();

@@ -47,7 +47,7 @@ Odpowiadaj po polsku, zwięźle.
 | `scripts/kreator-dane/` | Skrypty budujące dane kreatora z kart przedmiotów i matrycę efektów. |
 | `materialy/` | Lokalne materiały źródłowe kierunków. Nie trafiają do repozytorium. |
 | `docs/` | Uwagi użytkowników, decyzje projektowe, usterki materiałów źródłowych (`zrodla-uwagi.md`). |
-| `review/` | Raport WCAG i narzędzia kontroli. Nie publikować. |
+| `review/` | Raport WCAG i narzędzia kontroli, w tym testy kreatora (`review/tools/kreator-testy.js`). Nie publikować. |
 
 ## Kreator: ustalenia
 
@@ -78,3 +78,16 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Polska wersja: http://localhost:8000/, angielska: http://localhost:8000/en/
+
+## Testy kreatora
+
+Po każdej zmianie kreatora lub jego danych uruchom `review/tools/kreator-testy.js`. Skrypt sam startuje podgląd i sprawdza w PL i EN: format wpisów, deklarację, komunikaty, tryb zaawansowany, błędy w konsoli, przewijanie w poziomie (1366 i 390 px), obsługę klawiaturą oraz axe-core (WCAG 2.2 A/AA) w obu trybach. Zmianę można zatwierdzić tylko wtedy, gdy wszystkie testy są zaliczone (kod wyjścia 0).
+
+Zależności testów instaluj poza repozytorium (strona nie ma zależności):
+
+```sh
+mkdir -p /tmp/syllabai-testy && (cd /tmp/syllabai-testy && npm install playwright axe-core && npx playwright install chromium)
+NODE_PATH=/tmp/syllabai-testy/node_modules node review/tools/kreator-testy.js
+```
+
+Gdy zmiana dodaje nową funkcję kreatora, dopisz do skryptu test, który ją sprawdza.
