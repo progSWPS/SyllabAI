@@ -1,0 +1,159 @@
+/* SyllabAI – kreator wpisów AI do sylabusów.
+   Wszystkie reguły są ograniczone do #kreator i korzystają ze zmiennych strony (styles.css). */
+#kreator{--kr-field:#fff;--kr-border:#a9b19f;--kr-strong:#69745e;--kr-soft:#e6eadf;--kr-muted:#50574b;display:flex;flex-direction:column;gap:1.25rem;margin-top:.5rem;font-size:1rem;line-height:1.55}
+#kreator [hidden]{display:none!important}
+#kreator *{box-sizing:border-box}
+#kreator p{margin:0}
+#kreator h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.015em;margin:0}
+#kreator .kr-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#kreator .kr-muted,#kreator .kr-sub{color:var(--kr-muted)}
+#kreator .kr-small,#kreator .kr-sub{font-size:.875rem}
+#kreator .kr-lab,#kreator .kr-field>label{font-size:.875rem;font-weight:600}
+
+/* poziomy: kolor zawsze razem ze znakami i nazwą */
+#kreator .kr-r{--tone:var(--red);--tint:#f0e9e1}
+#kreator .kr-y{--tone:var(--amber);--tint:#f0eddb}
+#kreator .kr-g{--tone:var(--green);--tint:#e5ebe1}
+#kreator .kr-mark{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:var(--tone);letter-spacing:.02em;white-space:nowrap}
+#kreator .kr-marks{display:inline-flex;gap:0;white-space:nowrap}
+
+/* górny pasek: tryb + pomoc */
+#kreator .kr-top{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end}
+#kreator .kr-seg{display:inline-flex;border:1px solid var(--ink);background:var(--paper)}
+#kreator .kr-seg button{min-height:44px;padding:.5rem 1rem;font-size:.875rem;font-weight:600}
+#kreator .kr-seg button+button{border-left:1px solid var(--ink)}
+#kreator .kr-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#kreator details.kr-help,#kreator details.kr-sub-d{border:1px solid var(--kr-border);background:var(--paper)}
+#kreator details.kr-help>summary,#kreator details.kr-sub-d>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1rem;font-weight:600;font-size:.9375rem}
+#kreator details.kr-help>summary::after,#kreator details.kr-sub-d>summary::after{content:"+";font:1.25rem ui-monospace,monospace}
+#kreator details[open]>summary::after{content:"−"}
+#kreator .kr-help-body{padding:0 1rem 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem 1.5rem}
+#kreator .kr-help-body h3{font-size:1rem;margin-bottom:.25rem}
+#kreator .kr-sub-body{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.75rem}
+
+/* układ */
+#kreator .kr-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+#kreator .kr-col{display:flex;flex-direction:column;gap:1rem;min-width:0}
+#kreator .kr-out{position:sticky;top:calc(var(--header) + 1rem)}
+#kreator .kr-step,#kreator .kr-panel{background:var(--paper);border:1px solid var(--kr-border);min-width:0}
+#kreator .kr-step{padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
+#kreator .kr-panel{display:flex;flex-direction:column}
+#kreator .kr-panel-b{padding:1.25rem;display:flex;flex-direction:column;gap:.875rem;min-width:0}
+#kreator .kr-step-h{display:flex;gap:.875rem;align-items:baseline}
+#kreator .kr-step-n{font:.875rem ui-monospace,monospace;min-width:1.25rem}
+#kreator .kr-step-h .kr-sub{margin-top:.25rem}
+#kreator .kr-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+#kreator .kr-grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.875rem}
+#kreator .kr-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#kreator .kr-row[data-x="sb"]{justify-content:space-between}
+#kreator input[type=text],#kreator input[type=search],#kreator select,#kreator textarea{width:100%;min-height:44px;padding:.6rem .75rem;background:var(--kr-field);border:1px solid var(--kr-strong);border-radius:0;font-size:1rem;min-width:0}
+#kreator textarea{resize:vertical;min-height:4.5rem}
+
+/* przyciski */
+#kreator .kr-btn{min-height:44px;padding:.6rem 1rem;border:1px solid var(--ink);background:var(--paper);font-size:.875rem;font-weight:600;line-height:1.4}
+#kreator .kr-btn:hover{background:var(--kr-soft)}
+#kreator .kr-btn.kr-primary{background:var(--ink);color:#fff}
+#kreator .kr-btn.kr-primary:hover{background:#363d33}
+#kreator .kr-btn:disabled{opacity:.5;cursor:not-allowed}
+#kreator .kr-linkbtn{min-height:44px;padding:.5rem 0;text-decoration:underline;text-underline-offset:.25em;font-size:.875rem;color:#405335}
+#kreator .kr-iconbtn{min-width:44px;min-height:44px;border:1px solid var(--kr-border);font-size:1.25rem}
+#kreator .kr-chipbtn{min-height:44px;padding:.5rem .875rem;border:1px solid var(--kr-border);font-size:.875rem}
+#kreator .kr-chipbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* krok 1: karty metod */
+#kreator .kr-mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5rem}
+#kreator .kr-mcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem .75rem;align-items:start;text-align:left;min-height:44px;padding:.75rem;border:1px solid var(--kr-border);background:#fff}
+#kreator .kr-mcard:hover{background:var(--kr-soft)}
+#kreator .kr-mcard.kr-on{border:2px solid var(--ink);padding:calc(.75rem - 1px);background:var(--kr-soft)}
+#kreator .kr-mcard .kr-n{font:.8125rem ui-monospace,monospace;color:var(--kr-muted);padding-top:.15rem}
+#kreator .kr-mcard .kr-nm{font-weight:600;font-size:.9375rem;line-height:1.3}
+#kreator .kr-mcard .kr-lvs{grid-column:2;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.8125rem;color:var(--kr-muted)}
+
+/* poziomy */
+#kreator .kr-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+#kreator .kr-lvbtn{display:flex;flex-direction:column;gap:.25rem;text-align:left;min-height:44px;padding:.75rem;border:1px solid var(--kr-border);border-top:3px solid var(--tone);background:#fff}
+#kreator .kr-lvbtn[aria-pressed="true"]{background:var(--tint);outline:2px solid var(--tone);outline-offset:-2px}
+#kreator .kr-lvbtn .kr-t{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-weight:600}
+#kreator .kr-lvbtn .kr-d{font-size:.8125rem;color:var(--kr-muted)}
+#kreator .kr-lvbtn .kr-mark .kr-sr{position:absolute}
+#kreator .kr-badge{font:.75rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em;border:1px solid currentColor;padding:0 .3rem;color:#405335}
+
+/* opcje */
+#kreator .kr-opts{display:flex;flex-wrap:wrap;gap:.5rem}
+#kreator .kr-opt{display:inline-flex;gap:.5rem;align-items:flex-start;min-height:44px;padding:.55rem .75rem;border:1px solid var(--kr-border);background:#fff;font-size:.9375rem;max-width:100%;cursor:pointer}
+#kreator .kr-opt input{margin-top:.25rem;flex:none;width:1.1rem;height:1.1rem}
+#kreator .kr-opt.kr-on{border-color:var(--ink);background:var(--kr-soft)}
+#kreator .kr-pol{font:.6875rem ui-monospace,monospace;border:1px solid currentColor;padding:0 .25rem;margin-left:.35rem;color:#405335;white-space:nowrap}
+
+/* podpowiedzi i ostrzeżenia */
+#kreator .kr-hintbox{border-left:3px solid #526f43;background:#eef1e8;padding:.875rem 1rem;display:flex;flex-direction:column;gap:.5rem;font-size:.9375rem}
+#kreator .kr-hintbox h3{font-size:1rem;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+#kreator .kr-hintbox ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+#kreator .kr-hintbox li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:.5rem;align-items:baseline}
+#kreator .kr-warns{display:flex;flex-direction:column;gap:.5rem}
+#kreator .kr-warn,#kreator .kr-flag{border-left:3px solid var(--amber);background:#f0eddb;padding:.6rem .875rem;font-size:.9375rem}
+
+/* tryb zaawansowany */
+#kreator .kr-cinfo{border:1px solid var(--kr-border);background:#fff;padding:.875rem 1rem;display:flex;flex-direction:column;gap:.6rem}
+#kreator .kr-meta{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.875rem;color:var(--kr-muted)}
+#kreator .kr-meta b{color:var(--ink)}
+#kreator .kr-tag{font:.75rem ui-monospace,monospace;text-transform:uppercase;border:1px solid var(--kr-border);padding:.05rem .35rem}
+#kreator .kr-flags{display:flex;flex-direction:column;gap:.4rem}
+#kreator .kr-methods{display:flex;flex-direction:column;gap:.4rem}
+#kreator .kr-method{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:start;min-height:44px;padding:.6rem .75rem;border:1px solid var(--kr-border);background:#fff;cursor:pointer}
+#kreator .kr-method.kr-on{border-color:var(--ink);background:var(--kr-soft)}
+#kreator .kr-method input{margin-top:.3rem;width:1.1rem;height:1.1rem}
+#kreator .kr-m-t{font-weight:600}
+#kreator .kr-m-o,#kreator .kr-pts{font:.8125rem ui-monospace,monospace;color:var(--kr-muted);overflow-wrap:anywhere}
+#kreator .kr-ofilters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#kreator .kr-ofilters input{flex:1 1 14rem}
+#kreator .kr-olist{max-height:24rem;overflow:auto;border:1px solid var(--kr-border);background:#fff}
+#kreator .kr-oitem{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:.6rem;align-items:start;min-height:44px;padding:.6rem .75rem;border-bottom:1px solid var(--line);cursor:pointer}
+#kreator .kr-oitem:last-child{border-bottom:0}
+#kreator .kr-oitem:hover{background:#f3f5ef}
+#kreator .kr-oitem.kr-sel{background:var(--kr-soft)}
+#kreator .kr-oitem input{margin-top:.3rem}
+#kreator .kr-code{font:600 .8125rem ui-monospace,monospace;white-space:nowrap}
+#kreator .kr-otext{font-size:.9375rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#kreator .kr-oitem.kr-sel .kr-otext{display:block}
+#kreator .kr-okarta{display:block;font-size:.875rem;color:var(--kr-muted);margin-top:.3rem}
+#kreator .kr-oitem:not(.kr-sel) .kr-okarta{display:none}
+#kreator .kr-selrow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+#kreator .kr-selchip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--kr-border);background:#fff;padding:0 0 0 .6rem;font:.8125rem ui-monospace,monospace}
+#kreator .kr-selchip button{min-width:44px;min-height:44px;font-size:1.1rem}
+#kreator .kr-stages{display:flex;flex-direction:column;gap:.5rem}
+#kreator .kr-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.5rem;align-items:center}
+#kreator .kr-stage .kr-num{font:.8125rem ui-monospace,monospace;color:var(--kr-muted);width:1.25rem}
+#kreator .kr-stage select{width:auto}
+
+/* wynik */
+#kreator .kr-tabs{display:flex;border-bottom:1px solid var(--kr-border);overflow-x:auto;padding:0 1.25rem}
+#kreator .kr-tabs button{min-height:44px;padding:.6rem .875rem;font-size:.9375rem;font-weight:600;color:var(--kr-muted);border-bottom:3px solid transparent}
+#kreator .kr-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+#kreator .kr-where{font-size:.875rem;color:var(--kr-muted)}
+#kreator .kr-where b{color:var(--ink)}
+#kreator .kr-textout{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9375rem;line-height:1.7;background:#e9ece3;border:1px solid #d0d8c8;padding:1rem;max-height:55vh;overflow:auto;min-height:7rem}
+#kreator .kr-empty{color:var(--kr-muted)}
+#kreator .kr-example{font:.75rem ui-monospace,monospace;text-transform:uppercase;border:1px dashed var(--kr-border);padding:.05rem .4rem;color:var(--kr-muted)}
+
+/* lista wpisów */
+#kreator .kr-entries{border:1px solid var(--kr-border);background:#fff}
+#kreator .kr-entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+#kreator .kr-entry:last-child{border-bottom:0}
+#kreator .kr-entry .kr-t{font-size:.9375rem;min-width:0}
+#kreator .kr-entry .kr-code{white-space:normal}
+
+@media(max-width:1100px){
+  #kreator .kr-main{grid-template-columns:minmax(0,1fr)}
+  #kreator .kr-out{position:static}
+}
+@media(max-width:640px){
+  #kreator .kr-grid2{grid-template-columns:minmax(0,1fr)}
+  #kreator .kr-levels{grid-template-columns:minmax(0,1fr)}
+  #kreator .kr-step,#kreator .kr-panel-b{padding:1rem}
+  #kreator .kr-tabs{padding:0 1rem}
+  #kreator .kr-stage{grid-template-columns:auto minmax(0,1fr) auto}
+  #kreator .kr-stage select{grid-column:2}
+  #kreator .kr-entry{grid-template-columns:minmax(0,1fr)}
+}
+@media print{#kreator{display:none}}
