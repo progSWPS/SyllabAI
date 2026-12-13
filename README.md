@@ -1,6 +1,6 @@
 # AI w dydaktyce projektowania — Uniwersytet SWPS
 
-Kod statycznej strony wdrożenia zasad AI na Wydziale Projektowania. Zawiera wersję polską i angielską, dobre praktyki, prompty, panel fragmentów polityki oraz lokalny edytor treści. Baza wpisów do sylabusów pozostaje pusta do czasu opracowania efektów uczenia się.
+Kod statycznej strony wdrożenia zasad AI na Wydziale Projektowania. Zawiera wersję polską i angielską, dobre praktyki, prompty, panel fragmentów polityki oraz lokalny edytor treści. Sekcja 03 zawiera kreator wpisów o użyciu AI do sylabusów (`dist/kreator/`). Instrukcje pracy z projektem w Claude Code: `CLAUDE.md`.
 
 ## Uruchomienie lokalne
 
@@ -55,6 +55,8 @@ Dokumentacja GitHub: https://docs.github.com/en/pages/getting-started-with-githu
 | `dist/ui.js` | Komunikaty interfejsu w obu językach |
 | `dist/app.js` | Wyszukiwanie, kopiowanie, panel polityki i edytor |
 | `dist/styles.css` | Układ i wygląd |
+| `dist/kreator/kreator.js` | Kreator wpisów do sylabusów: logika, teksty PL/EN, 16 metod weryfikacji, efekty i przedmioty kierunku Informatyka |
+| `dist/kreator/kreator.css` | Wygląd kreatora (style ograniczone do `#kreator`, zmienne z `styles.css`) |
 | `dist/assets/polityka-ai-swps-2026.pdf` | Oryginalny dokument uczelni |
 | `scripts/translate-policy.cjs` | Odtwarzanie tablicy ręcznie opracowanych tłumaczeń polityki; wymaga Node.js tylko do uruchomienia tego narzędzia |
 

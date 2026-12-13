@@ -16,7 +16,7 @@ Odpowiadaj po polsku, zwięźle.
 3. **Obie wersje językowe razem.** Każda zmiana treści lub interfejsu dotyczy `dist/` (PL) i `dist/en/` (EN). Identyfikatory sekcji muszą być takie same w obu wersjach.
 4. **Dostępność: WCAG 2.2 AA.** Kolor nigdy nie jest jedynym nośnikiem informacji. Cele dotykowe mają co najmniej 44 px. Fokus jest widoczny. Komunikaty idą przez `aria-live`. Sprawdzaj klawiaturą i na wąskim ekranie (≤ 400 px). Raport bazowy: `review/wcag22-aa-2026-12-09.md`.
 5. **Repozytorium i folder lokalny są zsynchronizowane** (procedura poniżej).
-6. **Uwagi użytkowników** są w `docs/uwagi-uzytkownikow.md`. Po wdrożeniu uwagi zmień jej status w tym pliku.
+6. **Uwagi użytkowników** są w `docs/uwagi-uzytkownikow.md`. Po wdrożeniu uwagi zmień jej status w tym pliku (szczegóły w sekcji „Śledzenie uwag”).
 
 ## Synchronizacja
 
@@ -27,14 +27,21 @@ Odpowiadaj po polsku, zwięźle.
 - **Nigdy** nie używaj `git push --force`, `git reset --hard` ani nie przepisuj historii. Przy konflikcie zatrzymaj się i zapytaj.
 - `materialy/` nie trafia do repozytorium (`.gitignore`). Nie dodawaj tych plików wymuszeniem (`git add -f`).
 
+## Śledzenie uwag
+
+- Źródło uwag: dokument Google „Wdrażanie polityki SI – Uwagi do strony i narzędzia”, ID w `CLAUDE.local.md` (plik lokalny, poza repozytorium). Uwagi do **narzędzia** są w sekcji „NARZĘDZIE”; uwagi do strony należą do jej autora.
+- Gdy masz dostęp do Google Drive (łącznik), na początku pracy przeczytaj dokument razem z komentarzami, porównaj z `docs/uwagi-uzytkownikow.md` i zaproponuj Pawłowi nowe pozycje. Nie zmieniaj plików bez zgody.
+- Treści dokumentu (nazwiska, cytaty) nie kopiuj dosłownie do repozytorium poza krótkim streszczeniem uwagi i imieniem autora.
+- Codzienną kontrolę dokumentu wykonuje zadanie zaplanowane w Claude (wieczorem); raportuje nowe uwagi, niczego nie zmienia.
+
 ## Struktura
 
 | Ścieżka | Zawartość |
 | --- | --- |
 | `dist/` | Publikowana strona (PL). Szczegóły w `README.md` i `DEVELOPMENT.md`. |
 | `dist/en/` | Wersja angielska. |
-| `dist/kreator/` | Kreator wpisów zintegrowany ze stroną (powstaje w etapie B). |
-| `kreator/zrodlo/` | Samodzielna wersja kreatora v0.3, punkt wyjścia integracji. Nie jest publikowana. |
+| `dist/kreator/` | Kreator wpisów zintegrowany ze stroną. `kreator.js` i `kreator.css` są źródłem prawdy: zmiany wprowadzaj tutaj. |
+| `kreator/zrodlo/` | Archiwalna samodzielna wersja kreatora v0.3. Nie jest publikowana ani edytowana. |
 | `scripts/kreator-dane/` | Skrypty budujące dane kreatora z kart przedmiotów i matrycę efektów. |
 | `materialy/` | Lokalne materiały źródłowe kierunków. Nie trafiają do repozytorium. |
 | `docs/` | Uwagi użytkowników i decyzje projektowe. |

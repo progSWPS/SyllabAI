@@ -4,7 +4,7 @@ Przewodnik dla Wydziału Projektowania Uniwersytetu SWPS. Wersja 0.3 do konsulta
 
 Statyczna strona w katalogu `dist/`. Treści zasad: `dist/index.html`. Baza praktyk: `dist/content.js`. Interakcje: `dist/app.js`. Wygląd: `dist/styles.css`.
 
-Wpisy do sylabusów pozostają niewypełnione do czasu opracowania rzeczywistych efektów uczenia się. Nie dodawaj fikcyjnych efektów ani kodów.
+Sekcja „Wpisy do sylabusów” zawiera kreator (`dist/kreator/`). Tryb prosty opiera się na 16 metodach weryfikacji z systemu Sylabus; tryb zaawansowany na kartach przedmiotów (obecnie kierunek Informatyka). Efekty i przedmioty pochodzą wyłącznie z dokumentów uczelni — nie dodawaj fikcyjnych efektów ani kodów. Zasady pracy i decyzje: `CLAUDE.md`, `docs/`.
 
 Tryb redakcji dostępny w stopce umożliwia edytowanie praktyk, lokalny podgląd, eksport i import JSON. Nie jest wspólnym CMS: opublikowana treść zmienia się po aktualizacji źródeł i wdrożeniu. Wrażliwych danych nie należy dodawać do treści strony.
 
