@@ -23,3 +23,12 @@ Aktualizacja: podmień materiały w `materialy/<kierunek>/`, uruchom skrypty, sp
 ## Nowy kierunek
 
 `gen.py` zawiera ręcznie przepisany plan studiów (`P`), słownik form weryfikacji (`FM`) i wzorzec kodów efektów (`INF1_`). Dla nowego kierunku trzeba je przygotować na podstawie jego planu i kart; uruchamiaj z `KIERUNEK=<folder>`.
+
+Stan na 2026-12-13: skrypty (`parse.py`, `gen.py`, `matrix.py`) mają na sztywno prefiks `INF1_`, liczby efektów (W01–W18, U01–U23, K01–K06), ścieżki plików efektów i ręcznie przepisany plan. Przy pierwszym nowym kierunku przenieś te ustawienia do konfiguracji kierunku (np. `materialy/<kierunek>/kierunek.json`: prefiks kodów, pliki efektów PL/EN, plik planu) i wczytuj plan z XLSX. Wynik dla Informatyki musi pozostać identyczny (porównaj wygenerowany plik danych przed zmianą i po niej).
+
+Kolejne kroki dla nowego kierunku:
+
+1. Wygeneruj dane i przejrzyj anomalie; zapisz je w `docs/zrodla-uwagi.md` i pokaż Pawłowi.
+2. Dodaj kierunek do `dist/kreator/dane/kierunki.js`.
+3. Przygotuj `dist/kreator/dane/kierunki/<kierunek>-podpowiedzi.js`: proponowane światło i krótkie uzasadnienie (PL/EN) dla każdego efektu, według matrycy decyzyjnej Modelu Sygnalizacji Świetlnej. To propozycja: przed publikacją zatwierdza ją osoba znająca kierunek (np. koordynator kierunku). Odnotuj zatwierdzenie w `docs/decyzje.md`.
+4. Uruchom testy kreatora (`review/tools/kreator-testy.js`).

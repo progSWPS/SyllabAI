@@ -23,6 +23,17 @@ materialy/
 1. **Efekty kierunkowe** z aktualnego programu studiów, z kodami (np. `INF1_W01`), w wersji PL i, jeśli kierunek jest prowadzony po angielsku, EN.
 2. **Plan studiów** z przedmiotami, semestrami, ECTS, formami zajęć i specjalnościami (PL i EN).
 3. **Karty przedmiotów** z kolumnami „Kod kierunkowego efektu uczenia się” i „Weryfikacja efektów uczenia się”. Z nich powstaje przypisanie efektów i metod weryfikacji do przedmiotów.
-4. Opcjonalnie: aktualna matryca efektów, wzór sylabusu.
+4. Opcjonalnie: aktualna matryca efektów, wzór sylabusu, lista specjalności z nazwami PL i EN.
+
+Wskazówki:
+
+- Dokumenty z warstwą tekstową (DOCX, PDF z tekstem), nie skany.
+- Plan studiów najlepiej w XLSX: da się go wczytać automatycznie zamiast przepisywać.
+- Im pełniejszy komplet kart, tym mniej luk (np. przedmiot bez karty dostaje efekty tylko z programu, do potwierdzenia).
+- Jeśli kierunek ma kilka obowiązujących planów (różne roczniki), opisz, który plan dotyczy którego rocznika.
+
+## Tryb prosty a materiały
+
+Tryb prosty kreatora (16 metod weryfikacji z systemu Sylabus) działa dla każdego kierunku bez tych materiałów. Materiały są potrzebne tylko do trybu zaawansowanego.
 
 Skrypty przetwarzające: `scripts/kreator-dane/`.
