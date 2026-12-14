@@ -3,6 +3,7 @@
    - scenariusz: format wpisu, wpis z zielonym, deklaracja, komunikat po dodaniu, tryb zaawansowany;
    - brak błędów w konsoli i brak przewijania w poziomie (1366 px i 390 px);
    - obsługę klawiaturą (pola wyboru efektów, karty metod, fokus po przebudowie);
+   - brak przeskoku ekranu po „Dodaj do listy przedmiotu” i ukryte etykiety „3.1” (widoczne z ?kreator-pkt=1);
    - dostępność: axe-core, reguły WCAG 2.0/2.1/2.2 A i AA, oba tryby, 1366 px i 390 px.
    Wynik: lista OK/BŁĄD i kod wyjścia 0 (wszystko zaliczone) lub 1.
 
@@ -123,6 +124,45 @@ async function keyboard(browser) {
   await p.close();
 }
 
+async function addStable(browser) {
+  /* Po dodaniu wpisu ekran nie przeskakuje (przycisk zostaje w miejscu przy 390 px; przy 1366 px panel
+     wyniku jest przyklejony, więc sprawdzamy tylko zmianę przewinięcia) i fokus trafia na nagłówek listy. */
+  for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
+    for (const w of [1366, 390]) {
+      for (const mode of ['simple', 'adv']) {
+        const p = await openPage(browser, url, w, 900);
+        let id = '#kr-sAdd';
+        if (mode === 'simple') await p.click('[data-m16="7"]');
+        else { await p.click('#kr-mode-adv'); id = '#kr-addBtn'; }
+        await p.evaluate(id => { const r = document.querySelector(id).getBoundingClientRect(); window.scrollTo({ top: scrollY + r.top - 600, behavior: 'instant' }); }, id);
+        await p.waitForTimeout(400);
+        const st = () => p.evaluate(id => ({ y: scrollY, b: document.querySelector(id).getBoundingClientRect().top }), id);
+        const n0 = await p.locator('#kr-entries .kr-entry').count();
+        const a = await st();
+        await p.click(id);
+        await p.waitForTimeout(600);
+        const c = await st();
+        const t = `Dodawanie ${lang} ${w} px, ${mode === 'simple' ? 'tryb prosty' : 'tryb zaawansowany'}: `;
+        if (w === 390) check(t + 'przycisk zostaje w miejscu', Math.abs(c.b - a.b) < 5, [a, c]);
+        else check(t + 'ekran nie przeskakuje w dół', c.y <= a.y + 5 && c.b > 0 && c.b < 900, [a, c]);
+        check(t + 'fokus na nagłówku listy', (await p.evaluate(() => document.activeElement.id)) === 'kr-t-list');
+        check(t + 'wpis jest na liście', (await p.locator('#kr-entries .kr-entry').count()) === n0 + 1);
+        await p.close();
+      }
+    }
+  }
+  const p = await openPage(browser, BASE + '/', 1366, 900);
+  await p.click('[data-m16="7"]');
+  check('Etykiety „3.1” domyślnie ukryte (tryb prosty)', (await p.locator('#kreator .kr-pol').count()) === 0);
+  await p.click('#kr-mode-adv');
+  check('Etykiety „3.1” i notka domyślnie ukryte (tryb zaawansowany)', (await p.locator('#kreator .kr-pol').count()) === 0 && !(await p.isVisible('#kr-t-usesNote')));
+  await p.close();
+  const d = await openPage(browser, BASE + '/?kreator-pkt=1', 1366, 900);
+  await d.click('[data-m16="7"]');
+  check('Etykiety „3.1” widoczne z ?kreator-pkt=1', (await d.locator('#kreator .kr-pol').count()) > 0);
+  await d.close();
+}
+
 async function accessibility(browser) {
   for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
     for (const w of [1366, 390]) {
@@ -147,6 +187,7 @@ async function accessibility(browser) {
     await scenario(browser, 'pl');
     await scenario(browser, 'en');
     await keyboard(browser);
+    await addStable(browser);
     await accessibility(browser);
   } catch (e) {
     failed++;

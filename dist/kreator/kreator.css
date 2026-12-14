@@ -157,3 +157,4 @@
   #kreator .kr-entry{grid-template-columns:minmax(0,1fr)}
 }
 @media print{#kreator{display:none}}
+#kreator #kr-t-list:focus{outline:none}#kreator #kr-t-list:focus-visible{outline:3px solid #3568ab;outline-offset:4px}
