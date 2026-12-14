@@ -12,7 +12,7 @@ Odpowiadaj po polsku, zwięźle.
 ## Zasady pracy (obowiązkowe)
 
 1. **Najpierw propozycja, potem zmiana.** Przed każdą zmianą plików opisz, co zmienisz, w których plikach i dlaczego, i poczekaj na zgodę. Bez pytania wolno tylko czytać pliki, uruchamiać podgląd, testy i `gen.py` (jego wynik to też zmiana: pokaż `git diff` przed zatwierdzeniem).
-2. **Układ strony jest zamrożony.** Zmieniaj wyłącznie sekcję `#sylabusy` w `dist/index.html` i `dist/en/index.html` oraz pliki kreatora. Inne sekcje, nawigacja, nagłówek, stopka i globalne style w `dist/styles.css` zmieniasz tylko na wyraźną prośbę.
+2. **Układ strony jest zamrożony.** Zmieniaj wyłącznie sekcję `#sylabusy` w `dist/index.html` i `dist/en/index.html` oraz pliki kreatora. Inne sekcje, nawigacja, nagłówek, stopka i globalne style w `dist/styles.css` zmieniasz tylko na wyraźną prośbę. Reszta strony należy do jej autora (David Sypniewski, Codex); jego zasady są w `AGENTS.md`, a workflow `.github/workflows/straznik-kreatora.yml` zakłada issue, gdy ktoś spoza kont `progSWPS` i `p4welrog` zmieni pliki kreatora lub sekcję `#sylabusy`.
 3. **Obie wersje językowe razem.** Każda zmiana treści lub interfejsu dotyczy `dist/` (PL) i `dist/en/` (EN). Identyfikatory sekcji muszą być takie same w obu wersjach.
 4. **Dostępność: WCAG 2.2 AA.** Kolor nigdy nie jest jedynym nośnikiem informacji. Cele dotykowe mają co najmniej 44 px. Fokus jest widoczny. Komunikaty idą przez `aria-live`. Sprawdzaj klawiaturą i na wąskim ekranie (≤ 400 px). Raport bazowy: `review/wcag22-aa-2026-12-09.md`.
 5. **Repozytorium i folder lokalny są zsynchronizowane** (procedura poniżej).

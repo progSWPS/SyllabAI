@@ -1,0 +1,101 @@
+name: Strażnik kreatora
+
+# Alarm, gdy ktoś inny niż właściciel narzędzia zmieni pliki kreatora
+# (podział pracy: AGENTS.md i CLAUDE.md). Niczego nie blokuje: publikacja
+# strony (pages.yml) działa niezależnie. Przy naruszeniu przebieg kończy się
+# błędem, a w repozytorium powstaje zgłoszenie przypisane właścicielowi.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    env:
+      # Konta właściciela narzędzia (Paweł Róg): ich zmiany nie są sprawdzane.
+      WLASCICIELE: "progSWPS p4welrog"
+    steps:
+      - name: Pomiń zmiany właściciela
+        id: kto
+        run: |
+          if [[ " $WLASCICIELE " == *" ${{ github.actor }} "* ]]; then
+            echo "Zmianę wypchnął właściciel (${{ github.actor }}): pomijam."
+            echo "pomin=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pobierz repozytorium
+        if: steps.kto.outputs.pomin != '1'
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Sprawdź chronione pliki
+        if: steps.kto.outputs.pomin != '1'
+        id: spr
+        env:
+          PRZED: ${{ github.event.before }}
+          PO: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, fnmatch
+          przed, po = os.environ["PRZED"], os.environ["PO"]
+          if set(przed) == {"0"}:
+              przed = po + "^"
+          def git(*a):
+              r = subprocess.run(["git", *a], capture_output=True, text=True)
+              return r.stdout if r.returncode == 0 else ""
+          zmienione = git("diff", "--name-only", przed, po).split()
+          CHRONIONE = [
+              "dist/kreator/*", "scripts/kreator-dane/*", "kreator/*",
+              "materialy/*", "review/tools/kreator-testy.js",
+              "CLAUDE.md", "AGENTS.md", ".claude/*",
+              ".github/workflows/straznik-kreatora.yml",
+          ]
+          naruszenia = [p for p in zmienione
+                        if any(fnmatch.fnmatch(p, w) for w in CHRONIONE)]
+          sekcja = re.compile(r'<section id="sylabusy".*?</section>', re.S)
+          for plik in ("dist/index.html", "dist/en/index.html"):
+              if plik in zmienione:
+                  def wytnij(rev):
+                      m = sekcja.search(git("show", f"{rev}:{plik}"))
+                      return m.group(0) if m else None
+                  if wytnij(przed) != wytnij(po):
+                      naruszenia.append(f"{plik} (sekcja #sylabusy)")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("lista<<KONIEC\n" + "\n".join(naruszenia) + "\nKONIEC\n")
+          print("Naruszenia:" if naruszenia else "Brak zmian w narzędziu.")
+          for n in naruszenia:
+              print(" -", n)
+          PY
+
+      - name: Zgłoś naruszenie
+        if: steps.kto.outputs.pomin != '1' && steps.spr.outputs.lista != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LISTA: ${{ steps.spr.outputs.lista }}
+          KTO: ${{ github.actor }}
+          URL: ${{ github.event.compare }}
+        run: |
+          {
+            echo "@$KTO wypchnął na \`main\` zmiany w plikach narzędzia (kreatora), które należą do właściciela narzędzia."
+            echo
+            echo "Zmienione chronione pliki:"
+            echo "$LISTA" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "Porównanie zmian: $URL"
+            echo
+            echo "Powiadomienie: @p4welrog"
+            echo
+            echo "Strona została już opublikowana z tymi zmianami. Przejrzyj je i zdecyduj, czy je zostawić, czy cofnąć."
+          } > tresc.md
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Zmiana w kreatorze przez $KTO (${GITHUB_SHA::7})" \
+            --body-file tresc.md \
+            --assignee progSWPS
+          echo "::error::Zmieniono chronione pliki kreatora. Zgłoszenie utworzone."
+          exit 1
