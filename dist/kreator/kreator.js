@@ -3,6 +3,9 @@
 "use strict";
 const ROOT=document.getElementById("kreator");
 if(!ROOT)return;
+/* Etykiety „3.1” (przykład z tabeli 3.1 polityki) przy zakresach użycia AI: domyślnie ukryte.
+   Do debugowania: dodaj ?kreator-pkt=1 do adresu strony albo ustaw tu true. */
+const POL_MARKS=/[?&]kreator-pkt=1(&|$)/.test(location.search);
 const BASE=new URL(".",(document.currentScript&&document.currentScript.src)||location.href).href;
 function loadScript(src){return new Promise((ok,fail)=>{const el=document.createElement("script");el.src=BASE+src;el.onload=ok;el.onerror=()=>fail(new Error(src));document.head.appendChild(el);});}
 (async function(){
@@ -89,6 +92,7 @@ function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify({ui:S.ui,prog:
 function renderStatic(){
   const t=U();
   ["eyebrow","title","lead","uilang","help","s1h","s1s","program","outlang","course","customCourse","s2h","s2s","methods","task","taskname","verif","s3h","s3s","allOut","s4h","s4s","stagesToggle","uses","usesNote","greennote","docs","s5h","s5s","list","foot1","foot2","contact"].forEach(k=>{const el=$("t-"+k)||$(k);if(el&&typeof t[k]==="string")el.textContent=t[k];});
+  $("t-usesNote").hidden=!POL_MARKS;
   $("customCourse").placeholder=t.coursePh;$("taskname").placeholder=t.tasknamePh;$("osearch").placeholder=t.search;$("greennote").placeholder=t.greenPh;$("osearch").setAttribute("aria-label",t.search);
   $("copyBtn").textContent=t.copy;$("copyAllBtn").textContent=t.copyAll;$("exportBtn").textContent=t.exportJ;$("copyJsonBtn").textContent=t.copyJ;
   $("importBtn").textContent=t.importJ;$("clearBtn").textContent=t.clear;$("t-clearq").textContent=t.clearQ;$("clearYes").textContent=t.yes;$("clearNo").textContent=t.no;
@@ -163,7 +167,7 @@ function renderLevel(){
   }
   const levels=effectiveLevels(d), anyAI=levels.some(l=>l!=="r"), anyY=levels.includes("y"), anyG=levels.includes("g");
   $("usesWrap").hidden=!anyAI; $("docsWrap").hidden=!anyAI; $("greenWrap").hidden=!anyG;
-  $("uses").innerHTML=USES.map(u=>{const on=d.uses.includes(u[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-us-'+u[0]+'" data-use="'+u[0]+'" '+(on?"checked":"")+'><span>'+esc(lbl(USES,u[0]))+(u[3]?'<span class="kr-pol">3.1</span>':"")+'</span></label>';}).join("");
+  $("uses").innerHTML=USES.map(u=>{const on=d.uses.includes(u[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-us-'+u[0]+'" data-use="'+u[0]+'" '+(on?"checked":"")+'><span>'+esc(lbl(USES,u[0]))+(POL_MARKS&&u[3]?'<span class="kr-pol">3.1</span>':"")+'</span></label>';}).join("");
   $("docs").innerHTML=DOCS.map(u=>{const on=d.docs.includes(u[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-dc-'+u[0]+'" data-doc="'+u[0]+'" '+(on?"checked":"")+'><span>'+esc(lbl(DOCS,u[0]))+'</span></label>';}).join("");
   if(document.activeElement!==$("greennote")) $("greennote").value=d.greennote;
   const w=[],W=t.warn;
@@ -475,8 +479,8 @@ function renderSimple(){
     $("sLevels").innerHTML=["r","y","g"].map(k=>{const on=sd.levels.includes(k);return '<button type="button" class="kr-lvbtn kr-'+k+(on?" kr-on":"")+'" data-slevel="'+k+'" aria-pressed="'+on+'"><span class="kr-t">'+dots(k)+esc(LV[k][S.ui].name)+(m.lv.includes(k)?'<span class="kr-badge">'+esc(u.suggested)+'</span>':"")+'</span><span class="kr-d">'+esc(LV[k][S.ui].tag)+'</span></button>';}).join("");
     const lv=sd.levels;
     $("sYuWrap").hidden=!lv.includes("y"); $("sGuWrap").hidden=!lv.includes("g"); $("sOwnWrap").hidden=!(lv.includes("r")&&lv.length>1);
-    $("sYu").innerHTML=SUSES.y.map(a=>{const on=sd.yu.includes(a[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-syu-'+a[0]+'" data-syu="'+a[0]+'" '+(on?"checked":"")+'><span>'+esc(S.ui==="pl"?a[1]:a[2])+(a[3]?'<span class="kr-pol">3.1</span>':"")+'</span></label>';}).join("");
-    $("sGu").innerHTML=SUSES.g.map(a=>{const on=sd.gu.includes(a[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-sgu-'+a[0]+'" data-sgu="'+a[0]+'" '+(on?"checked":"")+'><span>'+esc(S.ui==="pl"?a[1]:a[2])+(a[3]?'<span class="kr-pol">3.1</span>':"")+'</span></label>';}).join("");
+    $("sYu").innerHTML=SUSES.y.map(a=>{const on=sd.yu.includes(a[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-syu-'+a[0]+'" data-syu="'+a[0]+'" '+(on?"checked":"")+'><span>'+esc(S.ui==="pl"?a[1]:a[2])+(POL_MARKS&&a[3]?'<span class="kr-pol">3.1</span>':"")+'</span></label>';}).join("");
+    $("sGu").innerHTML=SUSES.g.map(a=>{const on=sd.gu.includes(a[0]);return '<label class="kr-opt'+(on?" kr-on":"")+'"><input type="checkbox" id="kr-sgu-'+a[0]+'" data-sgu="'+a[0]+'" '+(on?"checked":"")+'><span>'+esc(S.ui==="pl"?a[1]:a[2])+(POL_MARKS&&a[3]?'<span class="kr-pol">3.1</span>':"")+'</span></label>';}).join("");
     if(document.activeElement!==$("sOwn")) $("sOwn").value=sd.own;
     if(document.activeElement!==$("sName")) $("sName").value=sd.name;
     if(document.activeElement!==$("sStage")) $("sStage").value=sd.stage;
