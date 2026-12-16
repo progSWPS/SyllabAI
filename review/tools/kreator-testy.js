@@ -85,6 +85,14 @@ async function scenario(browser, lang) {
   check(tag + 'deklaracja zawiera klauzulę pkt 2.3 (Canva)', decl.includes(L.canva) && decl.includes('2.3'));
   await p.click('[data-stab="entry"]');
 
+  const pos = () => p.evaluate(() => { const o = document.querySelector('#kr-simpleMain .kr-out'); const c = getComputedStyle(o); return { pos: c.position, ov: c.overflowY, fits: o.offsetHeight + parseFloat(c.top) + 16 <= innerHeight }; });
+  await p.click('[data-m16="1"]'); await p.waitForTimeout(100);
+  const short = await pos();
+  check(tag + 'krótki wpis – panel wyniku przyklejony', !short.fits || short.pos === 'sticky', short);
+  await p.click('[data-m16="7"]'); await p.waitForTimeout(100);
+  const tall = await pos();
+  check(tag + 'panel wyższy od ekranu – przewija się ze stroną, bez własnego paska', (tall.fits || tall.pos === 'static') && tall.ov === 'visible', tall);
+
   await p.fill('#kr-sCourse', L.course);
   await p.click('[data-m16="7"]');
   await p.click('#kr-sAdd');

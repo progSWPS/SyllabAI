@@ -561,5 +561,10 @@ if(!load()){
   S.draft.uses=["barriers","tutor","debug","tests","lang"];S.draft.docs=["decl","prompts","history"];
 }
 renderAll();
+/* przyklejaj panel wyniku tylko wtedy, gdy mieści się na ekranie */
+const OUTS=[...ROOT.querySelectorAll(".kr-out")];
+function fitOut(){OUTS.forEach(o=>{const top=parseFloat(getComputedStyle(o).top)||0;o.classList.toggle("kr-tall",o.offsetHeight+top+16>innerHeight);});}
+if(window.ResizeObserver){const ro=new ResizeObserver(fitOut);OUTS.forEach(o=>ro.observe(o));}
+addEventListener("resize",fitOut);fitOut();
 }
 })();
