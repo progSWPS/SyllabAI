@@ -34,7 +34,7 @@
 /* układ */
 #kreator .kr-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
 #kreator .kr-col{display:flex;flex-direction:column;gap:1rem;min-width:0}
-#kreator .kr-out{position:sticky;top:calc(var(--header) + 1rem)}
+#kreator .kr-out{position:sticky;top:calc(var(--header) + 1rem);max-height:calc(100vh - var(--header) - 2rem);overflow-y:auto}
 #kreator .kr-step,#kreator .kr-panel{background:var(--paper);border:1px solid var(--kr-border);min-width:0}
 #kreator .kr-step{padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
 #kreator .kr-panel{display:flex;flex-direction:column}
@@ -145,7 +145,7 @@
 
 @media(max-width:1100px){
   #kreator .kr-main{grid-template-columns:minmax(0,1fr)}
-  #kreator .kr-out{position:static}
+  #kreator .kr-out{position:static;max-height:none;overflow:visible}
 }
 @media(max-width:640px){
   #kreator .kr-grid2{grid-template-columns:minmax(0,1fr)}
