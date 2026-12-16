@@ -24,6 +24,8 @@ const D=window.SYLLABAI;
 const LV=D.teksty.poziomy, SYM=D.teksty.znaczniki, CAPS=D.teksty.nazwyWpisu, POLICY=D.teksty.polityka, T=D.teksty.zaawansowany, ST=D.teksty.prosty;
 const VERIF=D.slowniki.weryfikacja, USES=D.slowniki.zakresy, DOCS=D.slowniki.dokumentacja, TASKS=D.slowniki.zadania;
 const M16=D.metody, SUSES=D.zakresyProste;
+/* zdanie o lekturze źródeł przy zakresie „research” (uwaga Niny, 12.2026) */
+const SRC_NOTE={pl:"Źródła wskazane przez AI osoba studiująca sama odnajduje i czyta; to ona, nie AI, decyduje o ich użyciu. Praca z nieistniejącymi źródłami nie jest oceniana.",en:"The student must find and read every source suggested by AI and decides, not the AI, whether to use it. Work citing non-existent sources is not assessed."};
 const PROGRAMS=D.kierunki.map(k=>({id:k.id,lang:k.lang,outcomes:k.dane,courses:k.dane,name:k.name,specs:k.specs||{}}));
 const OUTCOME_SETS={}, COURSE_SETS={};
 for(const k of new Set(D.kierunki.map(x=>x.dane))){
@@ -205,7 +207,7 @@ function genSyl(d,L){
   if(!levels.length) return base+": "+(pl?"poziom AI do ustalenia":"AI level to be set");
   const req=(pl?" Wymagane: ":" Required: ")+d.docs.map(x=>lbl(DOCS,x,L)).join("; ")+".";
   const ver=d.verif.length?(pl?" Weryfikacja: ":" Verification: ")+d.verif.map(v=>lbl(VERIF,v,L)).join("; ")+".":"";
-  const line=(name,k,last)=>name+": "+SYM[k]+" "+CAPS[L][k]+" >> "+levelSentence(k,d,L,true)+(k==="r"?(pl?" Użycie AI jest zakazane.":" Use of AI is prohibited."):(k==="y"?(pl?" Inne zastosowania niedozwolone.":" Other uses not permitted."):"")+(d.docs.length?req:""))+(last?ver:"");
+  const line=(name,k,last)=>name+": "+SYM[k]+" "+CAPS[L][k]+" >> "+levelSentence(k,d,L,true)+(k==="r"?(pl?" Użycie AI jest zakazane.":" Use of AI is prohibited."):(k==="y"?(pl?" Inne zastosowania niedozwolone.":" Other uses not permitted.")+(d.uses.includes("research")?" "+SRC_NOTE[L]:""):"")+(d.docs.length?req:""))+(last?ver:"");
   if(d.stagesOn&&d.stages.length) return d.stages.map((s,i)=>line(base+" – "+(s.name.trim()||(pl?"Etap ":"Stage ")+(i+1)),s.level,i===d.stages.length-1)).join("\n");
   return line(base,d.level,true);
 }
@@ -233,6 +235,7 @@ function genInstr(d,L){
     if(d.docs.length){out.push(pl?"Do pracy dołącz:":"Attach to your work:");d.docs.forEach(x=>out.push("– "+lbl(DOCS,x,L)));out.push("");}
     out.push(pl?"Deklaracja nie jest wymagana przy standardowych narzędziach, których integralnym elementem jest AI, o ile główna kompozycja pracy jest Twoja (pkt 2.3); dotyczy to np. automatycznego usuwania tła w Canvie.":"A declaration is not required for standard tools with built-in AI (e.g. automatic background removal in Canva), provided the main composition of the work is yours (policy 2.3).");
     out.push(pl?"Nie wprowadzaj do narzędzi AI danych osobowych (w tym wizerunku), danych poufnych ani danych klientów. Zweryfikuj każde źródło, cytat i fakt podany przez AI.":"Do not enter personal data (including images of people), confidential data or client data into AI tools. Verify every source, citation and fact provided by AI.");
+    if(d.uses.includes("research")) out.push(SRC_NOTE[L]);
     if(d.uses.includes("visual")) out.push(pl?"Materiały syntetyczne (obraz, wideo, audio) oznacz wyraźnie jako wygenerowane przez AI. Niedopuszczalne jest wprowadzanie odbiorców w błąd co do autentyczności przedstawianych zdarzeń (pkt 2.5).":"Clearly label synthetic material (image, video, audio) as AI-generated. Misleading the audience about the authenticity of what is shown is not permitted (policy 2.5).");
     out.push(pl?"Uczelnia zapewnia dostęp do rekomendowanych narzędzi AI. Brak dostępu do konkretnych lub wyspecjalizowanych narzędzi nie może mieć negatywnego wpływu na ocenę (pkt 5.1).":"The University provides access to recommended AI tools. Lack of access to specific or specialised tools may not have a negative effect on your grade (policy 5.1).");
   }
@@ -428,6 +431,7 @@ function sLine(sd,L){
     if(lv.includes("r")){const own=(sd.ownTouched&&sd.own.trim())?sd.own.trim():ownDefault(sd,L);b.push((pl?"Samodzielnie: ":"Done independently: ")+own+(pl?" (Czerwone).":" (Red)."));}
     else b.push(pl?"Tezy, decyzje merytoryczne i finalna realizacja pozostają po stronie osoby studiującej.":"Theses, substantive decisions and the final execution remain with the student.");
     b.push((pl?"Wymagana deklaracja użycia AI":"An AI use declaration is required")+(sd.prompts?(pl?" i historia promptów":" together with the prompt history"):"")+".");
+    if(sd.yu.includes("research")&&lv.includes("y")) b.push(SRC_NOTE[L]);
     if(sd.gu.includes("visual")&&lv.includes("g")) b.push(pl?"Treści syntetyczne muszą być wyraźnie oznaczone.":"Synthetic content must be clearly labelled.");
   }
   if(sd.viva) b.push(pl?"Obowiązuje obrona ustna rozwiązania.":"An oral defence of the work is required.");
