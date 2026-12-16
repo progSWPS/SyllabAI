@@ -61,14 +61,19 @@ async function axeRun(p) {
 async function scenario(browser, lang) {
   const url = BASE + (lang === 'en' ? '/en/' : '/');
   const L = lang === 'en'
-    ? { yr: '[••][•] AMBER / RED', gyr: '[•••][••][•] GREEN / AMBER / RED', toast: 'Entry added to the list', canva: 'Canva', course: 'Object-Oriented Programming', adv: '[••] AMBER' }
-    : { yr: '[••][•] ŻÓŁTE / CZERWONE', gyr: '[•••][••][•] ZIELONE / ŻÓŁTE / CZERWONE', toast: 'Dodano wpis do listy', canva: 'Canvie', course: 'Programowanie obiektowe', adv: '[••] ŻÓŁTE' };
+    ? { yr: '[••][•] AMBER / RED', gyr: '[•••][••][•] GREEN / AMBER / RED', toast: 'Entry added to the list', canva: 'Canva', course: 'Object-Oriented Programming', adv: '[••] AMBER', src: 'non-existent sources' }
+    : { yr: '[••][•] ŻÓŁTE / CZERWONE', gyr: '[•••][••][•] ZIELONE / ŻÓŁTE / CZERWONE', toast: 'Dodano wpis do listy', canva: 'Canvie', course: 'Programowanie obiektowe', adv: '[••] ŻÓŁTE', src: 'nieistniejącymi źródłami' };
   const p = await openPage(browser, url, 1366, 900);
   const tag = lang.toUpperCase() + ': ';
 
   await p.click('[data-m16="5"]');
   const e5 = await text(p, '#kr-sText');
   check(tag + 'metoda 5 – format „Nazwa: ' + L.yr + ' >> …”', e5.includes(': ' + L.yr + ' >> '), e5.slice(0, 120));
+
+  await p.click('[data-m16="4"]');
+  check(tag + 'metoda 4 z wyszukiwaniem źródeł – zdanie o lekturze źródeł', (await text(p, '#kr-sText')).includes(L.src));
+  await p.click('#kr-syu-research');
+  check(tag + 'bez wyszukiwania źródeł – brak zdania o lekturze', !(await text(p, '#kr-sText')).includes(L.src));
 
   await p.click('[data-m16="6"]');
   await p.click('#kreator [data-slevel="g"]');
