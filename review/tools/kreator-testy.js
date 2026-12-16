@@ -85,13 +85,11 @@ async function scenario(browser, lang) {
   check(tag + 'deklaracja zawiera klauzulę pkt 2.3 (Canva)', decl.includes(L.canva) && decl.includes('2.3'));
   await p.click('[data-stab="entry"]');
 
-  const pos = () => p.evaluate(() => { const o = document.querySelector('#kr-simpleMain .kr-out'); const c = getComputedStyle(o); return { pos: c.position, ov: c.overflowY, fits: o.offsetHeight + parseFloat(c.top) + 16 <= innerHeight }; });
-  await p.click('[data-m16="1"]'); await p.waitForTimeout(100);
-  const short = await pos();
-  check(tag + 'krótki wpis – panel wyniku przyklejony', !short.fits || short.pos === 'sticky', short);
-  await p.click('[data-m16="7"]'); await p.waitForTimeout(100);
+  const pos = () => p.evaluate(() => { const o = document.querySelector('#kr-simpleMain .kr-out'), sc = o.querySelector('.kr-scroll'), b = document.querySelector('#kr-sAdd').getBoundingClientRect(); return { pos: getComputedStyle(o).position, scrolls: sc.scrollHeight > sc.clientHeight + 1, btnIn: b.bottom <= innerHeight && b.top >= 0, panelFits: o.getBoundingClientRect().height <= innerHeight }; });
+  await p.click('[data-m16="7"]'); await p.waitForTimeout(150);
+  await p.evaluate(() => document.querySelector('#kr-sStep3').scrollIntoView({ block: 'start', behavior: 'instant' })); await p.waitForTimeout(150);
   const tall = await pos();
-  check(tag + 'panel wyższy od ekranu – przewija się ze stroną, bez własnego paska', (tall.fits || tall.pos === 'static') && tall.ov === 'visible', tall);
+  check(tag + 'długi wpis – panel pływa, przewija się tylko treść, przycisk „Dodaj” widoczny', tall.pos === 'sticky' && tall.panelFits && tall.btnIn, tall);
 
   await p.fill('#kr-sCourse', L.course);
   await p.click('[data-m16="7"]');

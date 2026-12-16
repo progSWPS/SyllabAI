@@ -35,8 +35,13 @@
 #kreator .kr-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
 #kreator .kr-col{display:flex;flex-direction:column;gap:1rem;min-width:0}
 #kreator .kr-out{position:sticky;top:calc(var(--header) + 1rem)}
-/* panel wyższy od ekranu przewija się razem ze stroną (klasę ustawia kreator.js) */
-#kreator .kr-out.kr-tall{position:static}
+/* panel wyniku pływa; gdy nie mieści się na ekranie, przewija się tylko treść, nagłówek i przyciski zostają */
+#kreator .kr-out>.kr-panel{max-height:calc(100vh - var(--header) - 2rem)}
+#kreator .kr-out>.kr-panel>*{flex:none}
+#kreator .kr-out>.kr-panel>.kr-panel-b:last-child{flex:0 1 auto;min-height:0}
+#kreator .kr-scroll{display:flex;flex-direction:column;gap:.875rem;min-height:0;overflow-y:auto;flex:0 1 auto}
+#kreator .kr-out .kr-scroll .kr-textout{max-height:none;flex:none}
+#kreator .kr-scroll:focus-visible{outline:3px solid #3568ab;outline-offset:-3px}
 #kreator .kr-step,#kreator .kr-panel{background:var(--paper);border:1px solid var(--kr-border);min-width:0}
 #kreator .kr-step{padding:1.25rem;display:flex;flex-direction:column;gap:1rem}
 #kreator .kr-panel{display:flex;flex-direction:column}
@@ -148,6 +153,9 @@
 @media(max-width:1100px){
   #kreator .kr-main{grid-template-columns:minmax(0,1fr)}
   #kreator .kr-out{position:static}
+  #kreator .kr-out>.kr-panel{max-height:none}
+  #kreator .kr-scroll{overflow:visible}
+  #kreator .kr-out .kr-scroll .kr-textout{max-height:55vh}
 }
 @media(max-width:640px){
   #kreator .kr-grid2{grid-template-columns:minmax(0,1fr)}
