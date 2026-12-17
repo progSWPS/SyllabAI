@@ -151,7 +151,7 @@ zaawansowany:{
 /* tryb prosty */
 prosty:{
  pl:{mode:"Tryb",simple:"Prosty",adv:"Zaawansowany",
-  ss1h:"Metoda weryfikacji",ss1s:"Wybierz metodę z systemu Sylabus. Przy każdej widać proponowane światło.",
+  ss1h:"Metoda weryfikacji",ss1s:"Wybierz metodę z systemu Sylabus. Proponowany poziom użycia AI zobaczysz w kroku 2.",sShowLv:"Pokaż proponowane poziomy przy metodach",
   ss2h:"Poziom użycia AI",ss2s:"Możesz zaznaczyć kilka poziomów, np. Żółte i Czerwone, i wtedy rozpisać, co jest dozwolone, a co samodzielne.",
   ss3h:"Doprecyzuj wpis",ss3s:"Wszystko w tym kroku jest opcjonalne.",
   sName:"Nazwa zadania w sylabusie",sNamePh:"np. Kolokwium z lektur",sStage:"Etap (opcjonalnie)",sStageHint:"Jeden etap na wpis.",sNameHint:"Wpisz własną nazwę lub wybierz z podpowiedzi.",sStagePh:"np. Etap I – plan badania",
@@ -168,7 +168,7 @@ prosty:{
   outHint:"Podpowiedź dla efektu",outDiff:"Wybrane efekty sugerują inny poziom niż metoda. Sprawdź, czy wpis nie jest zbyt ogólny.",
   levelLbl:{r:"Czerwone",y:"Żółte",g:"Zielone"},listSimple:"wpis prosty",greenFromOut:"Wybrane efekty uczenia się zakładają pracę z AI (sugerowane Zielone).",addGreen:"Dodaj Zielone"},
  en:{mode:"Mode",simple:"Simple",adv:"Advanced",
-  ss1h:"Assessment method",ss1s:"Choose the method from the Syllabus system. Each one shows the suggested light.",
+  ss1h:"Assessment method",ss1s:"Choose the method from the Syllabus system. You will see the suggested level of AI use in step 2.",sShowLv:"Show suggested levels for methods",
   ss2h:"Level of AI use",ss2s:"You can tick several levels, e.g. Amber and Red, and then describe what is allowed and what is independent.",
   ss3h:"Refine the entry",ss3s:"Everything in this step is optional.",
   sName:"Task name in the syllabus",sNamePh:"e.g. Reading quiz",sStage:"Stage (optional)",sStageHint:"One stage per entry.",sNameHint:"Type your own name or pick a suggestion.",sStagePh:"e.g. Stage I – research plan",
