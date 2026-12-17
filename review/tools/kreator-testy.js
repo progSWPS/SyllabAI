@@ -267,13 +267,28 @@ async function step3Fields(browser) {
   for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
     const p = await openPage(browser, url, 1366, 900);
     await p.click('[data-m16="16"]');
-    const top = sel => p.$eval(sel, e => Math.round(e.getBoundingClientRect().top));
-    check(`Krok 3 ${lang}: pola nazwy i etapu na jednej wysokości`, Math.abs((await top('#kr-sName')) - (await top('#kr-sStage'))) <= 1, [await top('#kr-sName'), await top('#kr-sStage')]);
+    const tops = await p.evaluate(() => ['kr-sName', 'kr-sStage'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().top)));
+    check(`Krok 3 ${lang}: pola nazwy i etapu na jednej wysokości`, Math.abs(tops[0] - tops[1]) <= 1, tops);
     check(`Krok 3 ${lang}: podpowiedź pod polem etapu`, (await text(p, '#kr-t-sStageHint')).length > 5 && (await p.getAttribute('#kr-sStage', 'aria-describedby')) === 'kr-t-sStageHint');
     const ex = await p.locator('#kr-sNameList option').count();
     check(`Krok 3 ${lang}: podpowiedź pod nazwą zadania tylko, gdy są propozycje nazw`, (await p.isVisible('#kr-t-sNameHint')) === (ex > 0), ex);
     await p.close();
   }
+}
+
+async function methodLevels(browser) {
+  const p = await openPage(browser, BASE + '/', 1366, 900);
+  const lvs = () => p.locator('#kr-mcards .kr-lvs').count();
+  check('Karty metod: poziomy domyślnie ukryte', (await lvs()) === 0 && !(await p.isChecked('#kr-sShowLv')));
+  await p.check('#kr-sShowLv');
+  check('Karty metod: przełącznik pokazuje poziomy przy 16 metodach', (await lvs()) === 16, await lvs());
+  await p.reload(); await p.waitForSelector('#kr-mcards [data-m16="1"]');
+  check('Karty metod: ustawienie zapamiętane po przeładowaniu', (await p.isChecked('#kr-sShowLv')) && (await lvs()) === 16);
+  await p.uncheck('#kr-sShowLv');
+  await p.click('[data-m16="7"]');
+  check('Karty metod: krok 2 nadal pokazuje proponowany poziom', (await text(p, '#kr-sSuggest')).length > 10);
+  check('Karty metod: brak błędów w konsoli', p._errs.length === 0, p._errs);
+  await p.close();
 }
 
 async function accessibility(browser) {
@@ -304,6 +319,7 @@ async function accessibility(browser) {
     await simpleOnlyPrograms(browser);
     await outcomeSearch(browser);
     await step3Fields(browser);
+    await methodLevels(browser);
     await accessibility(browser);
   } catch (e) {
     failed++;
