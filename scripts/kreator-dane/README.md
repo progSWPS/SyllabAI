@@ -14,7 +14,7 @@ python3 scripts/kreator-dane/matrix.py   # data.json → materialy/informatyka/m
 
 `parse.py` przetwarza każdy podany plik. Nie podawaj: plików `Efekty*`, wzoru karty (`*wzór*`), sylabusów „How Modern AI Works” ani duplikatu karty z „_” na końcu nazwy.
 
-`gen.py` czyta też efekty kierunkowe: PL z `program/Efekty uczenia się z wniosku.docx`, EN z `program/en_Efekty uczenia się z wniosku, 2023.pdf`. Teksty są przenoszone dosłownie.
+`gen.py` czyta też efekty kierunkowe: PL z `program/Efekty uczenia się z wniosku.docx`, EN z `program/en_Efekty uczenia się z wniosku, 2023.pdf`. Teksty są przenoszone dosłownie. Źródło podaje wspólny początek efektów raz, w nagłówku kategorii (np. „Absolwent(ka) potrafi:”), więc skrypt dopisuje ten początek, bez podmiotu, do każdego efektu (np. „potrafi …”, EN „can …”).
 
 Wynik trafia do `dist/kreator/dane/kierunki/<kierunek>.js`. Ten plik jest generowany: nie edytuj go ręcznie. Proponowane światła i uzasadnienia efektów są w ręcznym pliku `<kierunek>-podpowiedzi.js`, którego skrypt nie zmienia. Efekt bez podpowiedzi dostaje domyślnie czerwone światło bez uzasadnienia.
 
