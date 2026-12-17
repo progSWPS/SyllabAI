@@ -125,6 +125,10 @@
 #kreator .kr-oitem.kr-sel .kr-otext{display:block}
 #kreator .kr-okarta{display:block;font-size:.875rem;color:var(--kr-muted);margin-top:.3rem}
 #kreator .kr-oitem:not(.kr-sel) .kr-okarta{display:none}
+#kreator #kr-sOlist .kr-otext{display:block}
+#kreator .kr-ocount{margin:.4rem 0}
+#kreator #kr-sOsearchWrap{margin-top:.75rem}
+@media (max-width:480px){#kreator #kr-sOlist .kr-oitem{grid-template-columns:auto minmax(0,1fr) auto}#kreator #kr-sOlist .kr-otext{grid-column:2/4;grid-row:2}}
 #kreator .kr-selrow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 #kreator .kr-selchip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--kr-border);background:#fff;padding:0 0 0 .6rem;font:.8125rem ui-monospace,monospace}
 #kreator .kr-selchip button{min-width:44px;min-height:44px;font-size:1.1rem}
