@@ -51,6 +51,8 @@
 #kreator .kr-step-h .kr-sub{margin-top:.25rem}
 #kreator .kr-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
 #kreator .kr-grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.875rem}
+#kreator .kr-grid2.kr-eq{grid-template-columns:repeat(2,minmax(0,1fr))}
+#kreator .kr-fhint{margin:0}
 #kreator .kr-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 #kreator .kr-row[data-x="sb"]{justify-content:space-between}
 #kreator input[type=text],#kreator input[type=search],#kreator select,#kreator textarea{width:100%;min-height:44px;padding:.6rem .75rem;background:var(--kr-field);border:1px solid var(--kr-strong);border-radius:0;font-size:1rem;min-width:0}
@@ -162,7 +164,7 @@
   #kreator .kr-out .kr-scroll .kr-textout{max-height:55vh}
 }
 @media(max-width:640px){
-  #kreator .kr-grid2{grid-template-columns:minmax(0,1fr)}
+  #kreator .kr-grid2,#kreator .kr-grid2.kr-eq{grid-template-columns:minmax(0,1fr)}
   #kreator .kr-levels{grid-template-columns:minmax(0,1fr)}
   #kreator .kr-step,#kreator .kr-panel-b{padding:1rem}
   #kreator .kr-tabs{padding:0 1rem}
