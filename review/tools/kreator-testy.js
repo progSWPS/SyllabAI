@@ -3,6 +3,7 @@
    - scenariusz: format wpisu, wpis z zielonym, deklaracja, komunikat po dodaniu, tryb zaawansowany;
    - brak błędów w konsoli i brak przewijania w poziomie (1366 px i 390 px);
    - obsługę klawiaturą (pola wyboru efektów, karty metod, fokus po przebudowie);
+   - kierunki tylko dla trybu prostego (bez kart, tylko PL): lista kierunków, efekty, podpowiedzi;
    - brak przeskoku ekranu po „Dodaj do listy przedmiotu” i ukryte etykiety „3.1” (widoczne z ?kreator-pkt=1);
    - dostępność: axe-core, reguły WCAG 2.0/2.1/2.2 A i AA, oba tryby, 1366 px i 390 px.
    Wynik: lista OK/BŁĄD i kod wyjścia 0 (wszystko zaliczone) lub 1.
@@ -174,6 +175,44 @@ async function addStable(browser) {
   await d.close();
 }
 
+/* Kierunki tylko dla trybu prostego (bez kart przedmiotów, tylko wersja PL): wzornictwo I i II st., psychologia i informatyka. */
+async function simpleOnlyPrograms(browser) {
+  const opts = (p, sel) => p.$$eval(sel + ' option', o => o.map(x => x.value));
+  const p = await openPage(browser, BASE + '/', 1366, 900);
+  await p.click('[data-m16="5"]');  // metoda bez zielonego w propozycji: efekt z zielonym podpowiada „Dodaj Zielone”
+  await p.click('#kr-sOutDetails summary');
+  const sp = await opts(p, '#kr-sProg');
+  check('Kierunki PL: tryb prosty ma wzornictwo I i II st. oraz psychologię i informatykę', ['wzr1-pl', 'wzr2-pl', 'pi1-pl'].every(x => sp.includes(x)), sp);
+  const ap = await opts(p, '#kr-program');
+  check('Kierunki PL: tryb zaawansowany tylko z kierunkami z kartami', ap.join() === 'inf1-pl,cs1-en', ap);
+  for (const [id, n, code] of [['wzr1-pl', 47, 'W_U11'], ['wzr2-pl', 34, 'W2_K01'], ['pi1-pl', 55, 'PI1_U03']]) {
+    await p.selectOption('#kr-sProg', id);
+    const outs = (await opts(p, '#kr-sAddOut')).filter(Boolean);
+    check(`Kierunki PL: ${id} ma ${n} efektów kierunkowych`, outs.length === n, outs.length);
+    await p.selectOption('#kr-sAddOut', code);
+    const e = await text(p, '#kr-sText');
+    check(`Kierunki PL: ${id} – kod ${code} we wpisie i podpowiedź zielonego`, e.includes('(' + code + ')') && (await p.isVisible('#kreator [data-addgreen]')), e.slice(0, 120));
+    await p.click(`#kreator [data-sunout="${code}"]`);
+  }
+  check('Kierunki PL: poprawione kody W_U10–W_U12 (bez W_U010)', (await p.locator('#kr-sAddOut option[value="W_U010"]').count()) === 0 && (await p.locator('#kr-sProg').inputValue()) === 'pi1-pl');
+  await p.selectOption('#kr-sProg', 'wzr1-pl');
+  check('Kierunki PL: kod W_U10 dostępny', (await p.locator('#kr-sAddOut option[value="W_U10"]').count()) === 1);
+  await p.click('#kr-mode-adv');
+  check('Kierunki PL: w trybie zaawansowanym nadal wybrany kierunek z kartami', ['inf1-pl', 'cs1-en'].includes(await p.locator('#kr-program').inputValue()));
+  await p.reload();
+  await p.waitForSelector('#kr-mode-simple');
+  await p.click('#kr-mode-simple');
+  check('Kierunki PL: wybór kierunku w trybie prostym zostaje po przeładowaniu', (await p.locator('#kr-sProg').inputValue()) === 'wzr1-pl');
+  check('Kierunki PL: brak błędów w konsoli', p._errs.length === 0, p._errs);
+  await p.close();
+  const en = await openPage(browser, BASE + '/en/', 1366, 900);
+  await en.click('[data-m16="7"]');
+  const se = await opts(en, '#kr-sProg');
+  check('Kierunki EN: bez kierunków, które nie mają wersji angielskiej', se.join() === 'inf1-pl,cs1-en', se);
+  check('Kierunki EN: brak błędów w konsoli', en._errs.length === 0, en._errs);
+  await en.close();
+}
+
 async function accessibility(browser) {
   for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
     for (const w of [1366, 390]) {
@@ -199,6 +238,7 @@ async function accessibility(browser) {
     await scenario(browser, 'en');
     await keyboard(browser);
     await addStable(browser);
+    await simpleOnlyPrograms(browser);
     await accessibility(browser);
   } catch (e) {
     failed++;

@@ -26,7 +26,9 @@ const VERIF=D.slowniki.weryfikacja, USES=D.slowniki.zakresy, DOCS=D.slowniki.dok
 const M16=D.metody, SUSES=D.zakresyProste;
 /* zdanie o lekturze źródeł przy zakresie „research” (uwaga Niny, 12.2026) */
 const SRC_NOTE={pl:"Źródła wskazane przez AI osoba studiująca sama odnajduje i czyta; to ona, nie AI, decyduje o ich użyciu. Praca z nieistniejącymi źródłami nie jest oceniana.",en:"The student must find and read every source suggested by AI and decides, not the AI, whether to use it. Work citing non-existent sources is not assessed."};
-const PROGRAMS=D.kierunki.map(k=>({id:k.id,lang:k.lang,outcomes:k.dane,courses:k.dane,name:k.name,specs:k.specs||{}}));
+const PROGRAMS=D.kierunki.map(k=>({id:k.id,lang:k.lang,outcomes:k.dane,courses:k.dane,name:k.name,specs:k.specs||{},jezyki:k.jezyki||["pl","en"],tryby:k.tryby||["prosty","zaawansowany"]}));
+/* Kierunki widoczne w danej wersji językowej strony i trybie (kierunek bez kart przedmiotów: tylko tryb prosty, zob. dane/kierunki.js). */
+const progsFor=tryb=>PROGRAMS.filter(p=>p.jezyki.includes(S.ui)&&p.tryby.includes(tryb));
 const OUTCOME_SETS={}, COURSE_SETS={};
 for(const k of new Set(D.kierunki.map(x=>x.dane))){
   const dd=(D.dane||{})[k]||{efekty:[],przedmioty:[]}, pp=(D.podpowiedzi||{})[k]||{efekty:{}};
@@ -66,6 +68,10 @@ const $=id=>document.getElementById("kr-"+id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const U=()=>T[S.ui];
 const prog=()=>PROGRAMS.find(p=>p.id===S.prog)||PROGRAMS[0];
+/* Kierunek trybu prostego jest wybierany osobno (SDref.v.prog), bo tryb prosty obejmuje też kierunki bez kart. */
+const sProgOf=sd=>{const l=progsFor("prosty");return l.find(p=>p.id===sd.prog)||l.find(p=>p.id===S.prog)||l[0]||PROGRAMS[0];};
+const sOutcomes=sd=>OUTCOME_SETS[sProgOf(sd).outcomes]||[];
+const sOutById=(sd,id)=>sOutcomes(sd).find(o=>o.id===id);
 const outcomes=()=>OUTCOME_SETS[prog().outcomes]||[];
 const courses=()=>COURSE_SETS[prog().courses]||[];
 const course=()=>courses().find(c=>c.id===S.courseId)||null;
@@ -81,7 +87,7 @@ function methodOf(c,n){return c?c.methods.find(m=>m.n===n):null;}
 
 function load(){
   try{const raw=localStorage.getItem(STORE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(!d||typeof d!=="object")return false;
-    if(PROGRAMS.some(p=>p.id===d.prog))S.prog=d.prog; if(d.out==="pl"||d.out==="en")S.out=d.out;
+    if(progsFor("zaawansowany").some(p=>p.id===d.prog))S.prog=d.prog; if(d.out==="pl"||d.out==="en")S.out=d.out;
     S.courseId=d.courseId||""; S.customCourse=d.customCourse||""; S.entries=Array.isArray(d.entries)?d.entries:[];
     if(d.draft&&Array.isArray(d.draft.outcomes)){S.draft=Object.assign(freshDraft(),d.draft);userTouchedLevel=!!d.draft.level;}
     if(d.mode==="adv")S.mode="adv"; if(d.simple&&typeof d.simple==="object")SDref.v=Object.assign(freshSimple(),d.simple);
@@ -101,7 +107,7 @@ function renderStatic(){
   $("helpbody").innerHTML=t.helpItems.map((h,i)=>'<div><h3>'+(i+1)+'. '+esc(h[0])+'</h3><p class="kr-small kr-muted">'+esc(h[1])+'</p></div>').join("");
   $("tabs").innerHTML=["syl","instr","decl"].map(k=>'<button type="button" id="kr-tab-'+k+'" data-tab="'+k+'" aria-pressed="'+(S.tab===k)+'">'+esc(t.tabs[k])+'</button>').join("");
   $("task").innerHTML=TASKS.map(x=>'<option value="'+x.id+'">'+esc(x[S.ui])+'</option>').join("");
-  $("program").innerHTML=PROGRAMS.map(p=>'<option value="'+p.id+'">'+esc(p.name[S.ui])+'</option>').join("");
+  $("program").innerHTML=progsFor("zaawansowany").map(p=>'<option value="'+p.id+'">'+esc(p.name[S.ui])+'</option>').join("");
   $("outlang").innerHTML=["pl","en"].map(l=>'<option value="'+l+'">'+esc(t.langNames[l])+'</option>').join("");
   $("catfilters").innerHTML=[["",t.all],["W",t.cats.W],["U",t.cats.U],["K",t.cats.K]].map(c=>'<button type="button" class="kr-chipbtn" data-cat="'+c[0]+'" aria-pressed="'+(S.cat===c[0])+'">'+esc(c[1])+'</button>').join("");
   renderCourseSelect();
@@ -404,7 +410,7 @@ ROOT.addEventListener("input",ev=>{
    „Model Sygnalizacji Świetlnej” (oprac. M. Kościelniak). To propozycje do zmiany.
    ===================================================================== */
 const LVORD=["g","y","r"];
-function freshSimple(){return {m:null,levels:[],name:"",stage:"",yu:[],gu:[],own:"",ownTouched:false,viva:false,prompts:false,outcomes:[],course:""};}
+function freshSimple(){return {m:null,levels:[],name:"",stage:"",yu:[],gu:[],own:"",ownTouched:false,viva:false,prompts:false,outcomes:[],course:"",prog:""};}
 const SDref={v:freshSimple()};
 const SU=()=>ST[S.ui];
 const M=n=>M16.find(x=>x.n===n);
@@ -473,16 +479,16 @@ function renderSimpleStatic(){
   $("sCopy").textContent=u.copy; $("sAdd").textContent=u.add;
   $("sTabs").innerHTML=["entry","decl"].map(k=>'<button type="button" data-stab="'+k+'" aria-pressed="'+(sTab===k)+'">'+esc(t.sTabs[k])+'</button>').join("");
   $("sOutlang").innerHTML=["pl","en"].map(l=>'<option value="'+l+'">'+esc(u.langNames[l])+'</option>').join("");
-  $("sProg").innerHTML=PROGRAMS.map(p=>'<option value="'+p.id+'">'+esc(p.name[S.ui])+'</option>').join("");
+  $("sProg").innerHTML=progsFor("prosty").map(p=>'<option value="'+p.id+'">'+esc(p.name[S.ui])+'</option>').join("");
 }
 function renderSimple(){
   const t=SU(), u=U(), sd=SDref.v, L=S.out; syncOwn(sd);
   $("mcards").innerHTML=M16.map(m=>'<button type="button" class="kr-mcard'+(sd.m===m.n?" kr-on":"")+'" data-m16="'+m.n+'" aria-pressed="'+(sd.m===m.n)+'"><span class="kr-n">'+m.n+'</span><span class="kr-nm">'+esc(m[S.ui])+'</span><span class="kr-lvs">'+sDots(m.lv)+' '+esc(sortLv(m.lv).map(k=>t.levelLbl[k]).join(" / "))+'</span></button>').join("");
   const has=!!sd.m; $("sStep2").hidden=!has; $("sStep3").hidden=!has;
-  $("sOutlang").value=L; $("sCourse").value=sd.course; $("sProg").value=S.prog;
+  $("sOutlang").value=L; $("sCourse").value=sd.course; $("sProg").value=sProgOf(sd).id;
   if(has){
     const m=M(sd.m), same=sortLv(sd.levels).join()===sortLv(m.lv).join();
-    const needG=!sd.levels.includes("g")&&sd.outcomes.some(id=>{const o=outById(id);return o&&o.lvl==="g";});
+    const needG=!sd.levels.includes("g")&&sd.outcomes.some(id=>{const o=sOutById(sd,id);return o&&o.lvl==="g";});
     const gBtn=needG?'<p class="kr-small"><b>'+esc(t.greenFromOut)+'</b> <button type="button" class="kr-linkbtn" data-addgreen="1">'+esc(t.addGreen)+'</button></p>':"";
     $("sSuggest").innerHTML='<div class="kr-hintbox"><h3>'+esc(t.suggested)+': '+sDots(m.lv)+' '+esc(sortLv(m.lv).map(k=>t.levelLbl[k]).join(" / "))+'</h3><p class="kr-small"><b>'+esc(t.why)+':</b> '+esc(m.why[S.ui])+'</p>'+(same?"":'<p class="kr-small"><button type="button" class="kr-linkbtn" id="kr-sUseSug">'+esc(t.useSug)+'</button></p>')+gBtn+'</div>';
     $("sLevels").innerHTML=["r","y","g"].map(k=>{const on=sd.levels.includes(k);return '<button type="button" class="kr-lvbtn kr-'+k+(on?" kr-on":"")+'" data-slevel="'+k+'" aria-pressed="'+on+'"><span class="kr-t">'+dots(k)+esc(LV[k][S.ui].name)+(m.lv.includes(k)?'<span class="kr-badge">'+esc(u.suggested)+'</span>':"")+'</span><span class="kr-d">'+esc(LV[k][S.ui].tag)+'</span></button>';}).join("");
@@ -496,10 +502,10 @@ function renderSimple(){
     $("sNameList").innerHTML=(L==="pl"?m.ex:[]).map(x=>'<option value="'+esc(x[0].toUpperCase()+x.slice(1))+'">').join("");
     const ai=lv.some(k=>k!=="r");
     $("sExtra").innerHTML=[["viva",t.viva,true],["prompts",t.prompts,ai]].filter(x=>x[2]).map(x=>'<label class="kr-opt'+(sd[x[0]]?" kr-on":"")+'"><input type="checkbox" id="kr-sx-'+x[0]+'" data-sx="'+x[0]+'" '+(sd[x[0]]?"checked":"")+'><span>'+esc(x[1])+'</span></label>').join("");
-    const outs=outcomes();
+    const outs=sOutcomes(sd);
     $("sAddOut").innerHTML='<option value="">'+esc(t.sAddOutPh)+'</option>'+outs.filter(o=>!sd.outcomes.includes(o.id)).map(o=>'<option value="'+o.id+'">'+esc(o.id+" – "+o[S.ui].slice(0,80)+(o[S.ui].length>80?"…":""))+'</option>').join("");
-    $("sOutChips").innerHTML=sd.outcomes.map(id=>{const o=outById(id);return '<span class="kr-selchip">'+(o?dots(o.lvl):"")+esc(id)+'<button type="button" data-sunout="'+id+'" aria-label="'+esc(u.del+" "+id)+'">×</button></span>';}).join("");
-    const hints=sd.outcomes.map(id=>outById(id)).filter(Boolean);
+    $("sOutChips").innerHTML=sd.outcomes.map(id=>{const o=sOutById(sd,id);return '<span class="kr-selchip">'+(o?dots(o.lvl):"")+esc(id)+'<button type="button" data-sunout="'+id+'" aria-label="'+esc(u.del+" "+id)+'">×</button></span>';}).join("");
+    const hints=sd.outcomes.map(id=>sOutById(sd,id)).filter(Boolean);
     const diff=hints.some(o=>!sd.levels.includes(o.lvl));
     $("sOutHints").innerHTML=hints.length?'<div class="kr-hintbox"><ul>'+hints.map(o=>'<li>'+dots(o.lvl)+'<span class="kr-code">'+o.id+'</span><span>'+esc(o.why[S.ui])+'</span></li>').join("")+'</ul>'+(diff?'<p class="kr-small"><b>'+esc(t.outDiff)+'</b></p>':"")+gBtn+'</div>':"";
     if(sd.outcomes.length) $("sOutDetails").open=true;
@@ -531,7 +537,7 @@ ROOT.addEventListener("click",ev=>{
   if(el.id==="kr-sCopy"){copyText($("sText").textContent);return;}
   if(el.id==="kr-sAdd"){const entry={kind:"simple",out:S.out,cname:sd.course.trim(),sd:JSON.parse(JSON.stringify(sd))};
     if(S.editing!=null){S.entries[S.editing]=entry;S.editing=null;toast(U().updated);}else{S.entries.push(entry);toast(U().added);}
-    const keep=sd.course; SDref.v=freshSimple(); SDref.v.course=keep; keepInPlace("sAdd",()=>{renderSimple(); renderEntries();}); save(); return;}
+    const keep=sd.course, keepP=sd.prog; SDref.v=freshSimple(); SDref.v.course=keep; SDref.v.prog=keepP; keepInPlace("sAdd",()=>{renderSimple(); renderEntries();}); save(); return;}
 });
 ROOT.addEventListener("change",ev=>{
   const el=ev.target, sd=SDref.v;
@@ -539,7 +545,7 @@ ROOT.addEventListener("change",ev=>{
   if(el.dataset.sgu){const k=el.dataset.sgu;sd.gu=el.checked?[...new Set(sd.gu.concat(k))]:sd.gu.filter(x=>x!==k);renderSimple();save();return;}
   if(el.dataset.sx){sd[el.dataset.sx]=el.checked;renderSimple();save();return;}
   if(el.id==="kr-sOutlang"){S.out=el.value;relang();if(sd.m&&!sd.ownTouched)sd.own=M(sd.m).own[S.out];renderSimple();renderCourse();renderOutput();save();return;}
-  if(el.id==="kr-sProg"){S.prog=el.value;renderStatic();renderDyn();return;}
+  if(el.id==="kr-sProg"){const pr=sProgOf(sd);sd.prog=el.value;if(sProgOf(sd).outcomes!==pr.outcomes)sd.outcomes=[];if(progsFor("zaawansowany").some(p=>p.id===el.value)){S.prog=el.value;renderStatic();renderDyn();}else{renderSimple();save();}return;}
   if(el.id==="kr-sAddOut"&&el.value){sd.outcomes.push(el.value);renderSimple();save();return;}
 });
 ROOT.addEventListener("input",ev=>{
