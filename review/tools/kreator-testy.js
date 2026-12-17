@@ -3,6 +3,7 @@
    - scenariusz: format wpisu, wpis z zielonym, deklaracja, komunikat po dodaniu, tryb zaawansowany;
    - brak błędów w konsoli i brak przewijania w poziomie (1366 px i 390 px);
    - obsługę klawiaturą (pola wyboru efektów, karty metod, fokus po przebudowie);
+   - wyszukiwanie efektów (kod, słowa, bez polskich znaków, filtry W/U/K, klawiatura) w obu trybach;
    - kierunki tylko dla trybu prostego (bez kart, tylko PL): lista kierunków, efekty, podpowiedzi;
    - brak przeskoku ekranu po „Dodaj do listy przedmiotu” i ukryte etykiety „3.1” (widoczne z ?kreator-pkt=1);
    - dostępność: axe-core, reguły WCAG 2.0/2.1/2.2 A i AA, oba tryby, 1366 px i 390 px.
@@ -187,16 +188,16 @@ async function simpleOnlyPrograms(browser) {
   check('Kierunki PL: tryb zaawansowany tylko z kierunkami z kartami', ap.join() === 'inf1-pl,cs1-en', ap);
   for (const [id, n, code] of [['wzr1-pl', 47, 'W_U11'], ['wzr2-pl', 34, 'W2_K01'], ['pi1-pl', 55, 'PI1_U03']]) {
     await p.selectOption('#kr-sProg', id);
-    const outs = (await opts(p, '#kr-sAddOut')).filter(Boolean);
-    check(`Kierunki PL: ${id} ma ${n} efektów kierunkowych`, outs.length === n, outs.length);
-    await p.selectOption('#kr-sAddOut', code);
+    const outs = await p.locator('#kr-sOlist [data-soid]').count();
+    check(`Kierunki PL: ${id} ma ${n} efektów kierunkowych`, outs === n, outs);
+    await p.check(`#kr-scb-${code}`);
     const e = await text(p, '#kr-sText');
     check(`Kierunki PL: ${id} – kod ${code} we wpisie i podpowiedź zielonego`, e.includes('(' + code + ')') && (await p.isVisible('#kreator [data-addgreen]')), e.slice(0, 120));
     await p.click(`#kreator [data-sunout="${code}"]`);
   }
-  check('Kierunki PL: poprawione kody W_U10–W_U12 (bez W_U010)', (await p.locator('#kr-sAddOut option[value="W_U010"]').count()) === 0 && (await p.locator('#kr-sProg').inputValue()) === 'pi1-pl');
+  check('Kierunki PL: poprawione kody W_U10–W_U12 (bez W_U010)', (await p.locator('#kr-sOlist [data-soid="W_U010"]').count()) === 0 && (await p.locator('#kr-sProg').inputValue()) === 'pi1-pl');
   await p.selectOption('#kr-sProg', 'wzr1-pl');
-  check('Kierunki PL: kod W_U10 dostępny', (await p.locator('#kr-sAddOut option[value="W_U10"]').count()) === 1);
+  check('Kierunki PL: kod W_U10 dostępny', (await p.locator('#kr-sOlist [data-soid="W_U10"]').count()) === 1);
   await p.click('#kr-mode-adv');
   check('Kierunki PL: w trybie zaawansowanym nadal wybrany kierunek z kartami', ['inf1-pl', 'cs1-en'].includes(await p.locator('#kr-program').inputValue()));
   await p.reload();
@@ -211,6 +212,55 @@ async function simpleOnlyPrograms(browser) {
   check('Kierunki EN: bez kierunków, które nie mają wersji angielskiej', se.join() === 'inf1-pl,cs1-en', se);
   check('Kierunki EN: brak błędów w konsoli', en._errs.length === 0, en._errs);
   await en.close();
+}
+
+async function outcomeSearch(browser) {
+  const p = await openPage(browser, BASE + '/', 1366, 900);
+  await p.click('[data-m16="5"]');
+  await p.click('#kr-sOutDetails summary');
+  await p.selectOption('#kr-sProg', 'wzr1-pl');
+  const n = () => p.locator('#kr-sOlist [data-soid]').count();
+  const all = await n();
+  await p.fill('#kr-sOsearch', 'W_U11');
+  check('Wyszukiwanie efektów (prosty): po kodzie', (await n()) === 1 && (await p.locator('#kr-scb-W_U11').count()) === 1, await n());
+  await p.fill('#kr-sOsearch', 'narzedzi');
+  const plain = await n();
+  await p.fill('#kr-sOsearch', 'narzędzi');
+  check('Wyszukiwanie efektów (prosty): bez polskich znaków jak z nimi', plain > 0 && plain === (await n()), [plain, await n()]);
+  check('Wyszukiwanie efektów (prosty): komunikat o liczbie wyników (aria-live)', (await text(p, '#kr-sOcount')).includes(String(plain)) && (await p.getAttribute('#kr-sOcount', 'aria-live')) === 'polite');
+  await p.fill('#kr-sOsearch', 'projekt zna');
+  const multi = await p.$$eval('#kr-sOlist .kr-otext', o => o.map(x => x.textContent.toLowerCase()));
+  check('Wyszukiwanie efektów (prosty): kilka słów naraz', multi.length > 0 && multi.every(x => x.includes('projekt') && x.includes('zna')), multi.length);
+  await p.fill('#kr-sOsearch', 'xyzxyz');
+  check('Wyszukiwanie efektów (prosty): brak wyników – komunikat', (await n()) === 0 && (await text(p, '#kr-sOlist')).length > 5);
+  await p.fill('#kr-sOsearch', '');
+  await p.click('#kreator [data-scat="U"]');
+  const ids = await p.$$eval('#kr-sOlist [data-soid]', o => o.map(x => x.dataset.soid));
+  check('Wyszukiwanie efektów (prosty): filtr Umiejętności', ids.length > 0 && ids.length < all && ids.every(x => x.startsWith('W_U')), ids.slice(0, 5));
+  check('Wyszukiwanie efektów (prosty): fokus zostaje na filtrze', (await p.evaluate(() => document.activeElement.dataset.scat)) === 'U');
+  await p.click('#kreator [data-scat=""]');
+  await p.focus('#kr-scb-W_U11');
+  await p.keyboard.press('Space');
+  check('Wyszukiwanie efektów (prosty): spacja zaznacza efekt, fokus zostaje', (await text(p, '#kr-sText')).includes('(W_U11)') && (await p.evaluate(() => document.activeElement.id)) === 'kr-scb-W_U11');
+  await p.keyboard.press('Enter');
+  check('Wyszukiwanie efektów (prosty): Enter odznacza efekt', !(await text(p, '#kr-sText')).includes('W_U11'));
+  await p.click('#kr-sOlist label[for="kr-scb-W_U12"] .kr-otext');
+  check('Wyszukiwanie efektów (prosty): kliknięcie treści zaznacza efekt', (await text(p, '#kr-sText')).includes('(W_U12)'));
+  const h = await p.$eval('#kr-sOlist label[for="kr-scb-W_U12"]', e => e.getBoundingClientRect().height);
+  check('Wyszukiwanie efektów (prosty): wiersz ma co najmniej 44 px', h >= 44, h);
+  await p.click('#kr-mode-adv');
+  const advN = () => p.locator('#kr-olist .kr-oitem').count();
+  await p.check('#kr-allOut').catch(() => {});
+  const advAll = await advN();
+  await p.click('#kreator #kr-catfilters [data-cat="K"]');
+  check('Wyszukiwanie efektów (zaawansowany): filtr kategorii działa', (await advN()) > 0 && (await advN()) < advAll, [await advN(), advAll]);
+  await p.click('#kreator #kr-catfilters [data-cat=""]');
+  await p.fill('#kr-osearch', 'narzedzi');
+  const a1 = await advN();
+  await p.fill('#kr-osearch', 'narzędzi');
+  check('Wyszukiwanie efektów (zaawansowany): bez polskich znaków jak z nimi', a1 === (await advN()), [a1, await advN()]);
+  check('Wyszukiwanie efektów: brak błędów w konsoli', p._errs.length === 0, p._errs);
+  await p.close();
 }
 
 async function accessibility(browser) {
@@ -239,6 +289,7 @@ async function accessibility(browser) {
     await keyboard(browser);
     await addStable(browser);
     await simpleOnlyPrograms(browser);
+    await outcomeSearch(browser);
     await accessibility(browser);
   } catch (e) {
     failed++;
