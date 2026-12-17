@@ -60,6 +60,7 @@ Odpowiadaj po polsku, zwięźle.
 - **Kolory** pochodzą ze zmiennych strony: `--red`, `--amber`, `--green`. Nie wprowadzaj nowej palety ani fontów.
 - **Tryb prosty** jest domyślny. Punktem wyjścia jest jedna z 16 metod weryfikacji z systemu Sylabus Uniwersytetu SWPS.
 - **Tryb zaawansowany** korzysta z kart przedmiotów. Obecnie obsługuje kierunek Informatyka / Computer Science.
+- **Kierunki bez kart przedmiotów** (wzornictwo I i II st., psychologia i informatyka I st.) są tylko w trybie prostym i tylko w wersji PL (`tryby`, `jezyki` w `dane/kierunki.js`): można wybrać ich efekty kierunkowe. Dane z programu studiów generuje `scripts/kreator-dane/program.py`.
 - **Domyślne poziomy** dla 16 metod to propozycje skalibrowane do matrycy decyzyjnej Modelu Sygnalizacji Świetlnej (oprac. Maciej Kościelniak). Zmiana domyślnego poziomu wymaga uzasadnienia w `docs/decyzje.md`.
 - **Aktualizacja danych:** teksty, metody i podpowiedzi zmieniasz w plikach `dist/kreator/dane/`; efekty i przedmioty tylko przez ponowne uruchomienie `scripts/kreator-dane/gen.py` na materiałach źródłowych; po każdym uruchomieniu zaktualizuj `docs/zrodla-uwagi.md` (usterki źródeł, zmiany tekstów, anomalie kart). Potem testy, commit i push.
 - **Nie wymyślaj** efektów uczenia się, kodów ani przedmiotów. Dane pochodzą wyłącznie z materiałów źródłowych.

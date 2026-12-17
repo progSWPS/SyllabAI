@@ -20,6 +20,22 @@ Wynik trafia do `dist/kreator/dane/kierunki/<kierunek>.js`. Ten plik jest genero
 
 Aktualizacja: podmień materiały w `materialy/<kierunek>/`, uruchom skrypty, sprawdź `git diff` pliku danych i listę anomalii, przetestuj kreator, zatwierdź i wypchnij.
 
+## Kierunek bez kart przedmiotów: `program.py`
+
+Gdy kierunek ma program studiów, ale nie ma jeszcze kart przedmiotów, dane powstają z samego programu (DOCX) i opcjonalnie harmonogramu (XLSX):
+
+```sh
+python3 scripts/kreator-dane/program.py                  # wszystkie kierunki z listy KIERUNKI w skrypcie
+python3 scripts/kreator-dane/program.py wzornictwo-1st   # jeden kierunek
+```
+
+Obsługiwane (stan 2026-12-17): `wzornictwo-1st`, `wzornictwo-2st`, `psychologia-i-informatyka`. Pliki źródłowe: `materialy/<kierunek>/program/` i `materialy/<kierunek>/plan/` (nazwy plików w konfiguracji `KIERUNKI`).
+
+- Wynik: `dist/kreator/dane/kierunki/<kierunek>.js` z efektami kierunkowymi (tylko PL) i wykazem przedmiotów bez przypisanych efektów (`karta: false`). Kierunek jest w `dane/kierunki.js` oznaczony `tryby:["prosty"]` i `jezyki:["pl"]`: w trybie prostym można wybrać jego efekty, w trybie zaawansowanym i w wersji EN go nie ma.
+- Teksty efektów są dosłowne, z dwoma wyjątkami: znaki są normalizowane do NFC (źródła mają litery z ogonkiem zapisane jako dwa znaki), a oczywiste usterki źródła poprawia lista `POPRAWKI` w skrypcie. Skrypt wypisuje każdą poprawkę i przerywa, jeśli którejś nie da się zastosować. Źródeł się nie zmienia; poprawki są opisane w `docs/zrodla-uwagi.md`.
+- Skrypt sprawdza ciągłość numeracji efektów i obecność każdego przedmiotu w harmonogramie.
+- Gdy pojawią się karty przedmiotów, kierunek przechodzi na ścieżkę `parse.py` + `gen.py` (poniżej) i dostaje `"zaawansowany"` w `tryby`.
+
 ## Nowy kierunek
 
 `gen.py` zawiera ręcznie przepisany plan studiów (`P`), słownik form weryfikacji (`FM`) i wzorzec kodów efektów (`INF1_`). Dla nowego kierunku trzeba je przygotować na podstawie jego planu i kart; uruchamiaj z `KIERUNEK=<folder>`.

@@ -15,6 +15,9 @@ materialy/
     sylabusy/             przykładowe sylabusy i wzory
     matryca/              matryce efektów (stare i odtworzone)
     inne/                 polityka AI, notatki
+  wzornictwo-1st/         Wzornictwo, I stopień (program/; bez kart)
+  wzornictwo-2st/         Wzornictwo, II stopień (program/; bez kart)
+  psychologia-i-informatyka/  Psychologia i informatyka, I stopień (program/, plan/; bez kart)
   <kolejny-kierunek>/
 ```
 
