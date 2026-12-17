@@ -167,7 +167,23 @@ def efekty_en(path):
         elif cur and line.strip(): cur=None
     return {k:re.sub(r'\s+',' ',v.replace('​','')).strip().rstrip(';.').strip() for k,v in out.items()}
 
+# Program podaje wspólny początek efektów raz, w nagłówku kategorii („Absolwent(ka) potrafi:”),
+# a efekty są jego dokończeniem. Dopisujemy ten początek do każdego efektu (tekst ze źródła, bez podmiotu).
+def wstepy(text,wzory):
+    out={}
+    for cat,rx in wzory.items():
+        m=re.search(rx,text)
+        if not m: raise SystemExit('Nie znaleziono nagłówka kategorii '+cat+' w źródle efektów')
+        out[cat]=re.sub(r'\s+',' ',m.group(1)).strip()
+    return out
+WST_PL=wstepy(subprocess.run(['pandoc',EF_PL,'-t','plain','--columns=3000'],capture_output=True,text=True,check=True).stdout,
+    {'W':r'Wiedza:\s*Absolwent\(ka\)\s+([^:|]+?):','U':r'Umiejętności:\s*Absolwent\(ka\)\s+([^:|]+?):','K':r'Kompetencje społeczne:\s*Absolwent\(ka\)\s+([^:|]+?):'})
+WST_EN=wstepy(subprocess.run(['pdftotext','-layout',EF_EN,'-'],capture_output=True,text=True,check=True).stdout,
+    {'W':r'Knowledge:\s*The graduate\s+([^:]+?):','U':r'Skills:\s*The graduate\s+([^:]+?):','K':r'Social competences:\s*The graduate\s+([^:]+?):'})
+print('początki efektów PL:',WST_PL); print('początki efektów EN:',WST_EN)
 epl=efekty_pl(EF_PL); een=efekty_en(EF_EN)
+epl={k:NF(WST_PL[k[5]]+' '+v) for k,v in epl.items()}
+een={k:WST_EN[k[5]]+' '+v for k,v in een.items()}
 kody=sorted(epl,key=lambda k:('WUK'.index(k[5]),int(k[6:])))
 brak=[k for k in kody if k not in een]
 if brak: print('UWAGA: brak tłumaczenia EN dla',brak)
