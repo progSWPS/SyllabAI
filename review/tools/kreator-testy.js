@@ -263,6 +263,19 @@ async function outcomeSearch(browser) {
   await p.close();
 }
 
+async function step3Fields(browser) {
+  for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
+    const p = await openPage(browser, url, 1366, 900);
+    await p.click('[data-m16="16"]');
+    const top = sel => p.$eval(sel, e => Math.round(e.getBoundingClientRect().top));
+    check(`Krok 3 ${lang}: pola nazwy i etapu na jednej wysokości`, Math.abs((await top('#kr-sName')) - (await top('#kr-sStage'))) <= 1, [await top('#kr-sName'), await top('#kr-sStage')]);
+    check(`Krok 3 ${lang}: podpowiedź pod polem etapu`, (await text(p, '#kr-t-sStageHint')).length > 5 && (await p.getAttribute('#kr-sStage', 'aria-describedby')) === 'kr-t-sStageHint');
+    const ex = await p.locator('#kr-sNameList option').count();
+    check(`Krok 3 ${lang}: podpowiedź pod nazwą zadania tylko, gdy są propozycje nazw`, (await p.isVisible('#kr-t-sNameHint')) === (ex > 0), ex);
+    await p.close();
+  }
+}
+
 async function accessibility(browser) {
   for (const [url, lang] of [[BASE + '/', 'PL'], [BASE + '/en/', 'EN']]) {
     for (const w of [1366, 390]) {
@@ -290,6 +303,7 @@ async function accessibility(browser) {
     await addStable(browser);
     await simpleOnlyPrograms(browser);
     await outcomeSearch(browser);
+    await step3Fields(browser);
     await accessibility(browser);
   } catch (e) {
     failed++;
