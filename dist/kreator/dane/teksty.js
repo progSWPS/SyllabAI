@@ -75,11 +75,11 @@ zaawansowany:{
   contact:"Pytania i propozycje:",
   langNames:{pl:"polski",en:"angielski"},
   warn:{
-   redHome:"<b>Poziom czerwony poza salą jest deklaratywny.</b> To dopuszczalne (w matrycy decyzyjnej prace domowe i quizy e-learningowe są czerwone). Jeśli chcesz to sprawdzić, dodaj wyrywkową weryfikację ustną.",
-   process:"<b>Brak weryfikacji procesu.</b> Polityka (pkt 3.2) przesuwa ocenę z produktu na proces. Przy poziomie żółtym lub zielonym dodaj kamienie milowe, analizę historii edycji albo obronę ustną.",
+   redHome:"<b>Światło czerwone poza salą jest deklaratywne.</b> To dopuszczalne (w matrycy decyzyjnej prace domowe i quizy e-learningowe są czerwone). Jeśli chcesz to sprawdzić, dodaj wyrywkową weryfikację ustną.",
+   process:"<b>Brak weryfikacji procesu.</b> Polityka (pkt 3.2) przesuwa ocenę z produktu na proces. Przy świetle żółtym lub zielonym dodaj kamienie milowe, analizę historii edycji albo obronę ustną.",
    decl:"<b>Brak deklaracji użycia AI.</b> Przy celowym użyciu modeli generatywnych do tworzenia treści (także kodu) obowiązuje deklaracja (pkt 2.3 polityki).",
-   noUses:"<b>Nie określono zakresu wsparcia.</b> Przy poziomie żółtym zaznacz, do czego student może używać AI. Wszystko, czego nie zaznaczysz, będzie niedozwolone.",
-   greenEval:"<b>Przy poziomie zielonym oceniasz sposób pracy z AI.</b> Opisz, co podlega ocenie, albo wymagaj materiału o ewolucji promptów lub refleksji.",
+   noUses:"<b>Nie określono zakresu wsparcia.</b> Przy świetle żółtym zaznacz, do czego student może używać AI. Wszystko, czego nie zaznaczysz, będzie niedozwolone.",
+   greenEval:"<b>Przy świetle zielonym oceniasz sposób pracy z AI.</b> Opisz, co podlega ocenie, albo wymagaj materiału o ewolucji promptów lub refleksji.",
    differs:(l,s)=>"Wybrany poziom ("+l+") różni się od sugerowanego ("+s+"). To dopuszczalne. Upewnij się, że uzasadnienie wynika z efektu i sposobu weryfikacji.",
    notInKarta:c=>"<b>Efekty spoza karty przedmiotu:</b> "+c+". Sprawdź, czy przedmiot faktycznie je weryfikuje.",
    visual:"<b>Treści wizualne:</b> do tekstu dodano obowiązek oznaczania materiałów syntetycznych (pkt 2.5 polityki)."
