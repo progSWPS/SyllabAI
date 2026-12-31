@@ -25,7 +25,7 @@ const LV=D.teksty.poziomy, SYM=D.teksty.znaczniki, CAPS=D.teksty.nazwyWpisu, POL
 const VERIF=D.slowniki.weryfikacja, USES=D.slowniki.zakresy, DOCS=D.slowniki.dokumentacja, TASKS=D.slowniki.zadania;
 const M16=D.metody, SUSES=D.zakresyProste;
 /* zdanie o lekturze źródeł przy zakresie „research” (uwaga Niny, 12.2026) */
-const SRC_NOTE={pl:"Źródła wskazane przez AI osoba studiująca sama odnajduje i czyta; to ona, nie AI, decyduje o ich użyciu. Praca z nieistniejącymi źródłami nie jest oceniana.",en:"The student must find and read every source suggested by AI and decides, not the AI, whether to use it. Work citing non-existent sources is not assessed."};
+const SRC_NOTE={pl:"Źródła wskazane przez AI osoba studiująca sama odnajduje i czyta; to ona, nie AI, decyduje o ich użyciu. Nieistniejące źródła wymagają wyjaśnienia i poprawy, a ich wpływ na ocenę określają zasady zaliczenia.",en:"The student must find and read every source suggested by AI and decides, not the AI, whether to use it. Non-existent sources must be explained and corrected; their effect on the grade follows the course assessment rules."};
 const PROGRAMS=D.kierunki.map(k=>({id:k.id,lang:k.lang,outcomes:k.dane,courses:k.dane,name:k.name,specs:k.specs||{},jezyki:k.jezyki||["pl","en"],tryby:k.tryby||["prosty","zaawansowany"]}));
 /* Kierunki widoczne w danej wersji językowej strony i trybie (kierunek bez kart przedmiotów: tylko tryb prosty, zob. dane/kierunki.js). */
 const progsFor=tryb=>PROGRAMS.filter(p=>p.jezyki.includes(S.ui)&&p.tryby.includes(tryb));
@@ -260,7 +260,7 @@ function genDecl(d,L){
   const pl=L==="pl"; if(!d.outcomes.length) return null;
   const levels=effectiveLevels(d), {cname}=ctx();
   if(levels.length&&levels.every(l=>l==="r")) return pl
-    ?"To zadanie ma poziom CZERWONY – deklaracja użycia AI nie jest potrzebna.\n\nMożna dodać do instrukcji oświadczenie:\n„Oświadczam, że wykonałem/-am zadanie samodzielnie, bez użycia narzędzi sztucznej inteligencji.”"
+    ?"To zadanie ma światło CZERWONE – deklaracja użycia AI nie jest potrzebna.\n\nMożna dodać do instrukcji oświadczenie:\n„Oświadczam, że wykonałem/-am zadanie samodzielnie, bez użycia narzędzi sztucznej inteligencji.”"
     :"This task is RED – no AI use declaration is needed.\n\nYou can add a statement to the brief:\n“I declare that I completed this task independently, without using artificial intelligence tools.”";
   const o=[]; let n=1;
   o.push(pl?"DEKLARACJA WYKORZYSTANIA NARZĘDZI SZTUCZNEJ INTELIGENCJI":"DECLARATION OF THE USE OF ARTIFICIAL INTELLIGENCE TOOLS");
@@ -285,7 +285,7 @@ function genDecl(d,L){
 function generalClause(L,cname){
   const pl=L==="pl";
   return (pl?"ZASADY KORZYSTANIA Z NARZĘDZI AI":"RULES ON THE USE OF AI TOOLS")+(cname?" – "+cname:"")+"\n"+(pl
-    ?"Zasady korzystania z narzędzi sztucznej inteligencji w przedmiocie wynikają z "+POLICY.pl+". Dla każdego zadania określono poziom użycia AI: czerwony (zakaz AI), żółty (wsparcie AI) lub zielony (integracja AI); szczegóły podaje instrukcja zadania. Celowe użycie modeli generatywnych do tworzenia treści, w tym kodu, wymaga deklaracji. Ocena obejmuje proces dochodzenia do rezultatu, a nie tylko produkt końcowy. Prowadzący nie używa narzędzi AI do autonomicznego oceniania prac. Zasady są omawiane na pierwszych zajęciach."
+    ?"Zasady korzystania z narzędzi sztucznej inteligencji w przedmiocie wynikają z "+POLICY.pl+". Dla każdego zadania określono światło (poziom użycia AI): czerwone (zakaz AI), żółte (wsparcie AI) lub zielone (integracja AI); szczegóły podaje instrukcja zadania. Celowe użycie modeli generatywnych do tworzenia treści, w tym kodu, wymaga deklaracji. Ocena obejmuje proces dochodzenia do rezultatu, a nie tylko produkt końcowy. Prowadzący nie używa narzędzi AI do autonomicznego oceniania prac. Zasady są omawiane na pierwszych zajęciach."
     :"The rules on using artificial intelligence tools in this course follow the "+POLICY.en+". Each task has a level of AI use: red (no AI), yellow (AI support) or green (AI integration); details are given in the task brief. Deliberate use of generative models to create content, including code, requires a declaration. Assessment covers the process of reaching the result, not only the final product. The instructor does not use AI tools to grade work autonomously. The rules are discussed in the first class.");
 }
 function genAll(){
@@ -450,7 +450,7 @@ function sDecl(sd,L){
   if(!sd.m) return null; const pl=L==="pl", lv=sortLv(sd.levels); if(!lv.length) return null;
   const m=M(sd.m), task=(sd.name.trim()||m[L])+(sd.stage.trim()?" – "+sd.stage.trim():"");
   if(lv.length===1&&lv[0]==="r") return pl
-    ?"To zadanie ma poziom CZERWONY – deklaracja użycia AI nie jest potrzebna.\n\nMożna dodać do instrukcji oświadczenie:\n„Oświadczam, że wykonałem/-am zadanie samodzielnie, bez użycia narzędzi sztucznej inteligencji.”"
+    ?"To zadanie ma światło CZERWONE – deklaracja użycia AI nie jest potrzebna.\n\nMożna dodać do instrukcji oświadczenie:\n„Oświadczam, że wykonałem/-am zadanie samodzielnie, bez użycia narzędzi sztucznej inteligencji.”"
     :"This task is RED – no AI use declaration is needed.\n\nYou can add a statement to the brief:\n“I declare that I completed this task independently, without using artificial intelligence tools.”";
   const o=[]; let n=1;
   o.push(pl?"DEKLARACJA WYKORZYSTANIA NARZĘDZI SZTUCZNEJ INTELIGENCJI":"DECLARATION OF THE USE OF ARTIFICIAL INTELLIGENCE TOOLS");

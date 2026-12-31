@@ -12,9 +12,9 @@ poziomy:{
  g:{n:3,pl:{name:"Zielone",tag:"integracja AI",cap:"[•••] ZIELONE (integracja AI)",desc:"Użycie AI jest pożądane lub wymagane i stanowi element efektów uczenia się."},
        en:{name:"Green",tag:"AI integration",cap:"[•••] GREEN (AI integration)",desc:"Using AI is wanted or required and is part of the learning outcomes."}}
 },
-/* znaczniki poziomów we wpisach do sylabusu */
+/* znaczniki poziomów we wpisach do sylabusa */
 znaczniki:{r:"[•]",y:"[••]",g:"[•••]"},
-/* nazwy poziomów we wpisach do sylabusu */
+/* nazwy poziomów we wpisach do sylabusa */
 nazwyWpisu:{pl:{r:"CZERWONE",y:"ŻÓŁTE",g:"ZIELONE"},en:{r:"RED",y:"AMBER",g:"GREEN"}},
 /* pełna nazwa polityki uczelni (EN: tłumaczenie robocze) */
 polityka:{
@@ -25,8 +25,8 @@ polityka:{
 zaawansowany:{
  pl:{
   eyebrow:"AI w sylabusie · Wydział Projektowania SWPS",
-  title:"Kreator wpisów AI do sylabusu",
-  lead:"Wybierz metodę weryfikacji, sprawdź proponowany poziom użycia AI i skopiuj gotowy wpis do sylabusu. Tryb zaawansowany korzysta z kart przedmiotów i pozwala opisać etapy zadania oraz instrukcję dla studentów.",
+  title:"Kreator wpisów AI do sylabusa",
+  lead:"Wybierz metodę weryfikacji, sprawdź proponowany poziom użycia AI i skopiuj gotowy wpis do sylabusa. Tryb zaawansowany korzysta z kart przedmiotów i pozwala opisać etapy zadania oraz instrukcję dla studentów.",
   uilang:"Język interfejsu",
   help:"Jak korzystać z kreatora",
   helpItems:[
@@ -55,8 +55,8 @@ zaawansowany:{
   uses:"Dozwolony zakres użycia AI", usesNote:"Oznaczenie 3.1 – przykład zastosowania podany w tabeli 3.1 polityki. Pozostałe pozycje to doprecyzowanie dla informatyki.",
   greennote:"Jak AI ma być wykorzystana i co podlega ocenie (opcjonalnie)", greenPh:"np. student porównuje wyniki dwóch modeli i ocenia ich trafność na zbiorze testowym",
   docs:"Wymagana dokumentacja użycia AI",
-  s5h:"Gotowe teksty", s5s:"Skopiuj do sylabusu lub instrukcji zadania.",
-  tabs:{syl:"Wpis do sylabusu",instr:"Instrukcja zadania",decl:"Deklaracja dla studenta"},
+  s5h:"Gotowe teksty", s5s:"Skopiuj do sylabusa lub instrukcji zadania.",
+  tabs:{syl:"Wpis do sylabusa",instr:"Instrukcja zadania",decl:"Deklaracja dla studenta"},
   where:{syl:"Wklej w systemie Sylabus, w tabeli sposobów weryfikacji efektów uczenia się, na końcu rubryki opisującej daną metodę.",instr:"Wklej do instrukcji zadania przekazywanej studentom.",decl:"Dołącz do instrukcji jako formularz do wypełnienia przez studenta."},
   wherePts:(mx,mn)=>" Punkty z karty: maks. "+mx+", min. "+mn+".",
   copy:"Kopiuj tekst", add:"Dodaj do listy przedmiotu", update:"Zapisz zmiany we wpisie",
@@ -65,7 +65,7 @@ zaawansowany:{
   list:"Lista wpisów", count:n=>n===1?"1 wpis":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?n+" wpisy":n+" wpisów"),
   emptyList:"Lista jest pusta. Dodaj pierwszy wpis przyciskiem „Dodaj do listy przedmiotu”.",
   edit:"Edytuj", del:"Usuń",
-  copyAll:"Kopiuj całość do sylabusu", exportJ:"Pobierz JSON", copyJ:"Kopiuj JSON", importJ:"Wczytaj JSON", clear:"Wyczyść listę",
+  copyAll:"Kopiuj całość do sylabusa", exportJ:"Pobierz JSON", copyJ:"Kopiuj JSON", importJ:"Wczytaj JSON", clear:"Wyczyść listę",
   clearQ:"Usunąć wszystkie wpisy z listy? Tej operacji nie można cofnąć.", yes:"Usuń wszystko", no:"Anuluj",
   imported:n=>"Wczytano wpisy: "+n, importErr:"Nie udało się odczytać pliku. Sprawdź, czy to plik JSON wyeksportowany z kreatora.",
   emptyOut:"Wybierz co najmniej jeden efekt uczenia się (krok 3), aby zobaczyć gotowy tekst.",
@@ -75,11 +75,11 @@ zaawansowany:{
   contact:"Pytania i propozycje:",
   langNames:{pl:"polski",en:"angielski"},
   warn:{
-   redHome:"<b>Poziom czerwony poza salą jest deklaratywny.</b> To dopuszczalne (w matrycy decyzyjnej prace domowe i quizy e-learningowe są czerwone). Jeśli chcesz to sprawdzić, dodaj wyrywkową weryfikację ustną.",
-   process:"<b>Brak weryfikacji procesu.</b> Polityka (pkt 3.2) przesuwa ocenę z produktu na proces. Przy poziomie żółtym lub zielonym dodaj kamienie milowe, analizę historii edycji albo obronę ustną.",
+   redHome:"<b>Światło czerwone poza salą jest deklaratywne.</b> To dopuszczalne (w matrycy decyzyjnej prace domowe i quizy e-learningowe są czerwone). Jeśli chcesz to sprawdzić, dodaj wyrywkową weryfikację ustną.",
+   process:"<b>Brak weryfikacji procesu.</b> Polityka (pkt 3.2) przesuwa ocenę z produktu na proces. Przy świetle żółtym lub zielonym dodaj kamienie milowe, analizę historii edycji albo obronę ustną.",
    decl:"<b>Brak deklaracji użycia AI.</b> Przy celowym użyciu modeli generatywnych do tworzenia treści (także kodu) obowiązuje deklaracja (pkt 2.3 polityki).",
-   noUses:"<b>Nie określono zakresu wsparcia.</b> Przy poziomie żółtym zaznacz, do czego student może używać AI. Wszystko, czego nie zaznaczysz, będzie niedozwolone.",
-   greenEval:"<b>Przy poziomie zielonym oceniasz sposób pracy z AI.</b> Opisz, co podlega ocenie, albo wymagaj materiału o ewolucji promptów lub refleksji.",
+   noUses:"<b>Nie określono zakresu wsparcia.</b> Przy świetle żółtym zaznacz, do czego student może używać AI. Wszystko, czego nie zaznaczysz, będzie niedozwolone.",
+   greenEval:"<b>Przy świetle zielonym oceniasz sposób pracy z AI.</b> Opisz, co podlega ocenie, albo wymagaj materiału o ewolucji promptów lub refleksji.",
    differs:(l,s)=>"Wybrany poziom ("+l+") różni się od sugerowanego ("+s+"). To dopuszczalne. Upewnij się, że uzasadnienie wynika z efektu i sposobu weryfikacji.",
    notInKarta:c=>"<b>Efekty spoza karty przedmiotu:</b> "+c+". Sprawdź, czy przedmiot faktycznie je weryfikuje.",
    visual:"<b>Treści wizualne:</b> do tekstu dodano obowiązek oznaczania materiałów syntetycznych (pkt 2.5 polityki)."
@@ -160,7 +160,7 @@ prosty:{
   sOut:"Efekty uczenia się (opcjonalnie)",sOutNote:"Dodaj efekty, jeśli wpis ma dotyczyć konkretnych umiejętności. Kreator pokaże podpowiedź poziomu dla każdego efektu.",
   sProg:"Kierunek",sSearch:"Wybierz efekty",sSearchPh:"Szukaj po kodzie lub słowach, np. projekt",sCats:"Kategoria efektów",
   sCount:(n,m)=>n===m?"Efekty kierunku: "+m+".":"Pasuje "+n+" z "+m+" efektów.",
-  ss4h:"Wpis do sylabusu",ss4s:"Format zgodny z Modelem Sygnalizacji Świetlnej.",sOutlang:"Język wpisu",sCourse:"Przedmiot",sCoursePh:"np. Programowanie obiektowe",
+  ss4h:"Wpis do sylabusa",ss4s:"Format zgodny z Modelem Sygnalizacji Świetlnej.",sOutlang:"Język wpisu",sCourse:"Przedmiot",sCoursePh:"np. Programowanie obiektowe",
   sTabs:{entry:"Wpis",decl:"Deklaracja dla studenta"},
   sWhere:{entry:"Wklej w systemie Sylabus, w tabeli sposobów weryfikacji efektów uczenia się, na końcu rubryki opisującej tę metodę.",decl:"Dołącz do instrukcji zadania jako formularz do wypełnienia przez studenta."},
   pick:"Wybierz metodę weryfikacji (krok 1), aby zobaczyć propozycję wpisu.",noLevel:"Zaznacz co najmniej jeden poziom (krok 2).",
