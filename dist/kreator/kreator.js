@@ -25,7 +25,7 @@ const LV=D.teksty.poziomy, SYM=D.teksty.znaczniki, CAPS=D.teksty.nazwyWpisu, POL
 const VERIF=D.slowniki.weryfikacja, USES=D.slowniki.zakresy, DOCS=D.slowniki.dokumentacja, TASKS=D.slowniki.zadania;
 const M16=D.metody, SUSES=D.zakresyProste;
 /* zdanie o lekturze źródeł przy zakresie „research” (uwaga Niny, 12.2026) */
-const SRC_NOTE={pl:"Źródła wskazane przez AI osoba studiująca sama odnajduje i czyta; to ona, nie AI, decyduje o ich użyciu. Praca z nieistniejącymi źródłami nie jest oceniana.",en:"The student must find and read every source suggested by AI and decides, not the AI, whether to use it. Work citing non-existent sources is not assessed."};
+const SRC_NOTE={pl:"Źródła wskazane przez AI osoba studiująca sama odnajduje i czyta; to ona, nie AI, decyduje o ich użyciu. Nieistniejące źródła wymagają wyjaśnienia i poprawy, a ich wpływ na ocenę określają zasady zaliczenia.",en:"The student must find and read every source suggested by AI and decides, not the AI, whether to use it. Non-existent sources must be explained and corrected; their effect on the grade follows the course assessment rules."};
 const PROGRAMS=D.kierunki.map(k=>({id:k.id,lang:k.lang,outcomes:k.dane,courses:k.dane,name:k.name,specs:k.specs||{},jezyki:k.jezyki||["pl","en"],tryby:k.tryby||["prosty","zaawansowany"]}));
 /* Kierunki widoczne w danej wersji językowej strony i trybie (kierunek bez kart przedmiotów: tylko tryb prosty, zob. dane/kierunki.js). */
 const progsFor=tryb=>PROGRAMS.filter(p=>p.jezyki.includes(S.ui)&&p.tryby.includes(tryb));

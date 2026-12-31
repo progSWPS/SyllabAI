@@ -63,8 +63,8 @@ async function axeRun(p) {
 async function scenario(browser, lang) {
   const url = BASE + (lang === 'en' ? '/en/' : '/');
   const L = lang === 'en'
-    ? { yr: '[••][•] AMBER / RED', gyr: '[•••][••][•] GREEN / AMBER / RED', toast: 'Entry added to the list', canva: 'Canva', course: 'Object-Oriented Programming', adv: '[••] AMBER', src: 'non-existent sources' }
-    : { yr: '[••][•] ŻÓŁTE / CZERWONE', gyr: '[•••][••][•] ZIELONE / ŻÓŁTE / CZERWONE', toast: 'Dodano wpis do listy', canva: 'Canvie', course: 'Programowanie obiektowe', adv: '[••] ŻÓŁTE', src: 'nieistniejącymi źródłami' };
+    ? { yr: '[••][•] AMBER / RED', gyr: '[•••][••][•] GREEN / AMBER / RED', toast: 'Entry added to the list', canva: 'Canva', course: 'Object-Oriented Programming', adv: '[••] AMBER', src: 'Non-existent sources must be explained' }
+    : { yr: '[••][•] ŻÓŁTE / CZERWONE', gyr: '[•••][••][•] ZIELONE / ŻÓŁTE / CZERWONE', toast: 'Dodano wpis do listy', canva: 'Canvie', course: 'Programowanie obiektowe', adv: '[••] ŻÓŁTE', src: 'Nieistniejące źródła wymagają wyjaśnienia' };
   const p = await openPage(browser, url, 1366, 900);
   const tag = lang.toUpperCase() + ': ';
 
